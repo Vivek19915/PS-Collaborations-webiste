@@ -39,7 +39,7 @@ export function BlogPagination({
           className={cn(
             "flex size-9 items-center justify-center rounded-md border text-sm font-semibold transition-colors",
             page === currentPage
-              ? "border-brand-indigo bg-brand-indigo text-white"
+              ? "border-brand-indigo bg-brand-indigo text-black"
               : "border-border text-slate-600 hover:border-brand-indigo hover:text-brand-indigo"
           )}
         >

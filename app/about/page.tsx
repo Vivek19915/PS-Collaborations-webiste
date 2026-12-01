@@ -4,11 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { METHODOLOGY, CORE_VALUES } from "@/lib/site-config";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
+import { Team } from "@/components/sections/team";
+import { Stats } from "@/components/sections/stats";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "PS Collaborations' mission, delivery methodology, and engineering values — a Hyderabad-based enterprise IT consulting and staffing partner.",
+    "Who PS Collaborations is, our delivery methodology, and core values — a Hyderabad-based IT and business services company helping enterprises become high-performance businesses.",
   alternates: { canonical: "/about" },
 };
 
@@ -25,10 +27,10 @@ export default function AboutPage() {
               A delivery partner that treats your roadmap like our own
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              We&apos;re a Hyderabad-based enterprise IT consulting and
-              staffing firm built around one idea: enterprises need
-              engineering capacity they can plan around, not just capacity
-              they can hire.
+              We&apos;re a Hyderabad-based consulting and outsourcing partner
+              built around one idea: businesses need dependable capacity —
+              in technology, people, or growth — that they can plan around,
+              not just capacity they can hire.
             </p>
           </Reveal>
         </div>
@@ -39,28 +41,72 @@ export default function AboutPage() {
           <Reveal>
             <div className="rounded-2xl border border-border/70 bg-white p-8">
               <h2 className="font-heading text-xl font-semibold text-brand-navy">
-                Our Mission
+                Who We Are
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                To give enterprises reliable access to the engineering,
-                integration, and analytics talent they need — delivered with
-                the accountability of an in-house team and the flexibility
-                of a consulting partner.
+                PS Collaborations is a growing IT solutions and services
+                company that provides enterprise customers with innovative,
+                value-added solutions in Application Services, Integration
+                Services, Smart Data Visualization &amp; Analytics, and
+                Digital Solutions — helping businesses become high-performance
+                enterprises. We&apos;re built on the belief that exceptional
+                solutions come from experience, skill, and an investment in
+                developing and retaining a well-trained, motivated team of
+                software professionals.
               </p>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
             <div className="rounded-2xl border border-border/70 bg-white p-8">
               <h2 className="font-heading text-xl font-semibold text-brand-navy">
-                Our Vision
+                How We Invest In Our Team
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                To be the delivery partner enterprises default to when a
-                project has to ship on time, integrate cleanly, and scale
-                without a re-platform two years later.
+                We hire the best people in the profession and invest in their
+                professional development through education, frequent
+                interaction with our partners, mentorship, and regular
+                travel.
               </p>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      <Stats />
+
+      <section className="bg-brand-navy py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+            <Reveal>
+              <span className="text-sm font-semibold uppercase tracking-wide text-brand-indigo">
+                Why Choose Us
+              </span>
+              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-white balance sm:text-4xl">
+                We offer innovative IT solutions that are simple, elegant, and
+                powerful, unleashing new value and revolutionizing
+                organizations with cutting-edge technology and expert
+                support.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="text-base leading-relaxed text-slate-300">
+                At PS Collaborations, we are dedicated to delivering
+                innovative IT solutions that drive business success. With
+                over 20 years of industry experience, our expertise spans
+                Application Services, Integration Services, Smart Data
+                Visualization &amp; Analytics, and Digital Solutions. We
+                believe that exceptional solutions come from a combination of
+                experience, skill, and a dedicated, well-trained team. Our
+                custom-tailored strategies are designed to meet your unique
+                business goals, ensuring efficiency, scalability, and robust
+                performance. We prioritize transparent and collaborative
+                customer engagement, providing prompt and effective support
+                for every issue. Choose PS Collaborations for a partner
+                committed to transforming your business into a
+                high-performance enterprise.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -72,12 +118,13 @@ export default function AboutPage() {
                 Delivery Methodology
               </span>
               <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-                Discover → Architect → Build → Scale
+                Discover → Design → Deliver → Scale
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Every engagement, regardless of size, moves through the same
-                four stages — so scope, risk, and ownership stay clear from
-                day one.
+                Every engagement, whether it&apos;s a software build, an HR
+                program, or a lead-generation campaign, moves through the
+                same four stages — so scope, risk, and ownership stay clear
+                from day one.
               </p>
             </div>
           </Reveal>
@@ -116,7 +163,7 @@ export default function AboutPage() {
                 Core Values
               </span>
               <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-                What guides our engineering culture
+                What guides how we work
               </h2>
             </div>
           </Reveal>
@@ -144,17 +191,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-brand-navy py-16 sm:py-20">
+      <Team />
+
+      <section className="border-y border-border bg-accent py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Want to see how we&apos;d scope your project?
             </h2>
             <div className="mt-8 flex justify-center">
               <Button
                 asChild
                 size="lg"
-                className="h-12 bg-brand-indigo px-7 text-base text-white hover:bg-brand-indigo-hover"
+                className="h-12 bg-brand-indigo px-7 text-base text-black hover:bg-brand-indigo-hover"
               >
                 <Link href="/contact">
                   Schedule a Consultation

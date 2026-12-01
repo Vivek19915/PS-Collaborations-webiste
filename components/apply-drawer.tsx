@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, CheckCircle2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -109,7 +110,13 @@ export function ApplyDrawer({
         <div className="flex-1 overflow-y-auto px-4">
           {status === "success" ? (
             <div className="flex flex-col items-center gap-3 py-12 text-center">
-              <CheckCircle2 className="size-11 text-emerald-600" />
+              <Image
+                src="/images/brand/mascot.png"
+                alt=""
+                width={110}
+                height={110}
+                className="h-24 w-auto"
+              />
               <h3 className="font-heading text-lg font-semibold text-brand-navy">
                 Application received
               </h3>
@@ -207,7 +214,7 @@ export function ApplyDrawer({
               type="submit"
               form="apply-form"
               disabled={isSubmitting}
-              className="w-full bg-brand-indigo text-white hover:bg-brand-indigo-hover"
+              className="w-full bg-brand-indigo text-black hover:bg-brand-indigo-hover"
             >
               {isSubmitting ? (
                 <>

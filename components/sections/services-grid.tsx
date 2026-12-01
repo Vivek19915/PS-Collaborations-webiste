@@ -14,18 +14,18 @@ export function ServicesGrid() {
               Core Capabilities
             </span>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-              Four pillars of enterprise delivery
+              Technology and business services, under one roof
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Each engagement draws on the same engineering discipline,
-              whether you need a single integration built or a full
-              dedicated delivery team.
+              From AI and full-stack engineering to data, cybersecurity, and
+              network administration, each engagement draws on the same
+              delivery discipline.
             </p>
           </div>
         </Reveal>
 
-        <RevealGroup className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICE_PILLARS.map((service, index) => (
+        <RevealGroup className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICE_PILLARS.slice(0, 6).map((service, index) => (
             <Reveal key={service.slug} delay={index * 0.06}>
               <ServiceCard service={service} />
             </Reveal>

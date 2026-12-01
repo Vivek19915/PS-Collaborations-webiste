@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, CheckCircle2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -69,8 +70,14 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-6 py-14 text-center">
-        <CheckCircle2 className="size-12 text-emerald-600" />
+      <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-accent px-6 py-10 text-center">
+        <Image
+          src="/images/brand/mascot.png"
+          alt=""
+          width={120}
+          height={120}
+          className="h-28 w-auto"
+        />
         <h3 className="font-heading text-xl font-semibold text-brand-navy">
           Thanks — we&apos;ve got it.
         </h3>
@@ -200,7 +207,7 @@ export function ContactForm() {
         type="submit"
         size="lg"
         disabled={isSubmitting}
-        className="h-12 w-full bg-brand-indigo text-base text-white hover:bg-brand-indigo-hover"
+        className="h-12 w-full bg-brand-indigo text-base text-black hover:bg-brand-indigo-hover"
       >
         {isSubmitting ? (
           <>

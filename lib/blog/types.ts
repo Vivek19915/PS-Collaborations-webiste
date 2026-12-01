@@ -20,8 +20,8 @@ export type BlogPost = {
 };
 
 export const BLOG_CATEGORY_STYLES: Record<BlogCategory, string> = {
-  "Campus Recruitment Training": "bg-accent text-brand-indigo",
-  "Career Prep": "bg-emerald-50 text-emerald-700",
-  "Events & Hiring Drives": "bg-amber-50 text-amber-700",
+  "Campus Recruitment Training": "bg-brand-indigo text-black",
+  "Career Prep": "bg-accent text-brand-indigo",
+  "Events & Hiring Drives": "bg-brand-navy text-white",
   "Company News": "bg-slate-100 text-slate-700",
 };

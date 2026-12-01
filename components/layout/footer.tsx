@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, MapPin, Boxes } from "lucide-react";
-import { NAV_LINKS, SITE, SERVICE_PILLARS } from "@/lib/site-config";
+import { Mail, Phone, MapPin } from "lucide-react";
+import { NAV_LINKS, SITE, SERVICE_PILLARS, SOCIAL_LINKS } from "@/lib/site-config";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -10,17 +11,41 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 font-heading text-lg font-bold text-white">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-white">
-                <Boxes className="size-4.5" />
-              </span>
-              {SITE.name}
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/logo.png"
+                alt="PS Collaborations"
+                width={2880}
+                height={720}
+                className="h-9 w-auto"
+              />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
               Enterprise IT consulting, digital engineering, and technology
               staffing from a Hyderabad-based delivery team built for
               SLA-driven outcomes.
             </p>
+
+            <h3 className="mt-8 font-heading text-sm font-semibold text-white">
+              Follow Us
+            </h3>
+            <div className="mt-4 flex items-center gap-3">
+              {SOCIAL_LINKS.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="flex size-9 items-center justify-center rounded-full bg-white text-brand-navy transition-colors hover:bg-brand-indigo"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           <div>
@@ -35,11 +60,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/" className="transition-colors hover:text-white">
-                  Home
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -51,7 +71,7 @@ export function Footer() {
               {SERVICE_PILLARS.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/services#${service.slug}`}
+                    href={`/services/${service.slug}`}
                     className="transition-colors hover:text-white"
                   >
                     {service.name}
