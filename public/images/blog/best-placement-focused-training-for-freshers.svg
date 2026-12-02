@@ -1,0 +1,32 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A magnifying glass over a certificate, symbolizing evaluating the best placement-focused training">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="260" fill="url(#glow)"/>
+
+  <!-- certificate -->
+  <rect x="440" y="210" width="260" height="190" rx="14" fill="#0f1116" stroke="#d4af37" stroke-width="4"/>
+  <circle cx="490" cy="350" r="26" fill="none" stroke="#d4af37" stroke-width="4"/>
+  <path d="M478 350 L487 360 L504 338" fill="none" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
+  <line x1="540" y1="250" x2="660" y2="250" stroke="#f8fafc" stroke-width="5" opacity="0.7"/>
+  <line x1="540" y1="280" x2="660" y2="280" stroke="#f8fafc" stroke-width="5" opacity="0.5"/>
+  <line x1="540" y1="350" x2="610" y2="350" stroke="#f8fafc" stroke-width="5" opacity="0.5"/>
+
+  <!-- magnifying glass -->
+  <g transform="translate(760 310)">
+    <circle r="95" fill="none" stroke="#d4af37" stroke-width="12"/>
+    <line x1="67" y1="67" x2="140" y2="140" stroke="#d4af37" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#d4af37" opacity="0.18">
+    <circle cx="150" cy="500" r="3"/><circle cx="190" cy="500" r="3"/><circle cx="150" cy="460" r="3"/>
+  </g>
+</svg>

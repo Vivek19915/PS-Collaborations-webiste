@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A star badge, symbolizing top-rated CRT coaching for MBA students">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="260" fill="url(#glow)"/>
+
+  <circle cx="600" cy="290" r="150" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.4"/>
+  <path d="M600 170 L629 255 L719 255 L647 308 L673 393 L600 340 L527 393 L553 308 L481 255 L571 255 Z"
+        fill="#d4af37"/>
+
+  <!-- ribbon tails -->
+  <path d="M545 430 L500 540 L600 490 Z" fill="#0f1116" stroke="#d4af37" stroke-width="3"/>
+  <path d="M655 430 L700 540 L600 490 Z" fill="#0f1116" stroke="#d4af37" stroke-width="3"/>
+
+  <g fill="#d4af37" opacity="0.18">
+    <circle cx="140" cy="140" r="3"/><circle cx="180" cy="140" r="3"/><circle cx="140" cy="180" r="3"/>
+    <circle cx="1060" cy="480" r="3"/><circle cx="1020" cy="480" r="3"/><circle cx="1060" cy="440" r="3"/>
+  </g>
+</svg>

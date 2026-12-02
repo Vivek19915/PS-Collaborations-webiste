@@ -1,0 +1,40 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four connected stages in a sequence, symbolizing the campus recruitment process">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="315" r="280" fill="url(#glow)"/>
+
+  <!-- connecting line -->
+  <line x1="230" y1="315" x2="970" y2="315" stroke="#d4af37" stroke-width="4" opacity="0.5"/>
+
+  <!-- 4 stage nodes -->
+  <g font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">
+    <circle cx="230" cy="315" r="56" fill="#d4af37"/>
+    <text x="230" y="327" fill="#0a0a0a">1</text>
+
+    <circle cx="477" cy="315" r="56" fill="#0f1116" stroke="#d4af37" stroke-width="4"/>
+    <text x="477" y="327" fill="#f8fafc">2</text>
+
+    <circle cx="724" cy="315" r="56" fill="#0f1116" stroke="#d4af37" stroke-width="4"/>
+    <text x="724" y="327" fill="#f8fafc">3</text>
+
+    <circle cx="970" cy="315" r="56" fill="#0f1116" stroke="#d4af37" stroke-width="4"/>
+    <text x="970" y="327" fill="#f8fafc">4</text>
+  </g>
+
+  <!-- labels -->
+  <g font-family="Arial, sans-serif" font-size="19" fill="#9ca3af" text-anchor="middle">
+    <text x="230" y="405">Aptitude</text>
+    <text x="477" y="405">Technical</text>
+    <text x="724" y="405">Group&#160;Discussion</text>
+    <text x="970" y="405">Interview</text>
+  </g>
+</svg>

@@ -7,7 +7,8 @@ export type BlogCategory =
 export type BlogContentBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
-  | { type: "list"; items: string[] };
+  | { type: "list"; items: string[] }
+  | { type: "image"; src: string; alt: string };
 
 export type BlogPost = {
   slug: string;
@@ -17,6 +18,11 @@ export type BlogPost = {
   excerpt: string;
   readingTime: string;
   content: BlogContentBlock[];
+  coverImage?: string;
+  coverImageAlt?: string;
+  /** A real photo/banner shown inside the article body; falls back to coverImage when absent. */
+  detailImage?: string;
+  detailImageAlt?: string;
 };
 
 export const BLOG_CATEGORY_STYLES: Record<BlogCategory, string> = {

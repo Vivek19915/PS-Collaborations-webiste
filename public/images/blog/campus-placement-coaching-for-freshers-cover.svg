@@ -1,0 +1,38 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three people in a row, symbolizing a cohort of freshers in placement coaching">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="270" fill="url(#glow)"/>
+
+  <!-- side figures -->
+  <g fill="#0f1116" stroke="#f8fafc" stroke-width="3" opacity="0.7">
+    <circle cx="410" cy="250" r="44"/>
+    <path d="M330 420 q80 -80 160 0 Z"/>
+  </g>
+  <g fill="#0f1116" stroke="#f8fafc" stroke-width="3" opacity="0.7">
+    <circle cx="790" cy="250" r="44"/>
+    <path d="M710 420 q80 -80 160 0 Z"/>
+  </g>
+
+  <!-- center figure, raised -->
+  <g fill="#0f1116" stroke="#d4af37" stroke-width="6">
+    <circle cx="600" cy="210" r="56"/>
+    <path d="M500 420 q100 -100 200 0 Z"/>
+  </g>
+
+  <!-- podium -->
+  <rect x="330" y="420" width="540" height="20" rx="8" fill="#d4af37"/>
+
+  <g fill="#d4af37" opacity="0.18">
+    <circle cx="150" cy="140" r="3"/><circle cx="190" cy="140" r="3"/><circle cx="150" cy="180" r="3"/>
+    <circle cx="1050" cy="480" r="3"/><circle cx="1010" cy="480" r="3"/><circle cx="1050" cy="440" r="3"/>
+  </g>
+</svg>

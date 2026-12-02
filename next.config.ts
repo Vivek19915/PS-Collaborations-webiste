@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,6 +9,7 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      "*.wgsl": wgslTurbopackRule({ minify: true }),
     },
   },
 };

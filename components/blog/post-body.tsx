@@ -15,6 +15,18 @@ export function PostBody({ content }: { content: BlogContentBlock[] }) {
             </h2>
           );
         }
+        if (block.type === "image") {
+          return (
+            // eslint-disable-next-line @next/next/no-img-element -- source images vary in size/origin; raster optimization isn't needed for an editorial inline image
+            <img
+              key={index}
+              src={block.src}
+              alt={block.alt}
+              className="my-2 w-full rounded-xl object-cover"
+              loading="lazy"
+            />
+          );
+        }
         if (block.type === "list") {
           return (
             <ul key={index} className="space-y-2.5">

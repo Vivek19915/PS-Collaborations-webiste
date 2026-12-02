@@ -1,0 +1,21 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A handshake inside a neighborhood pin, symbolizing a local job mela in Rasoolpura">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="44%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="290" r="260" fill="url(#glow)"/>
+
+  <path d="M600 150 C 680 150 725 206 725 256 C 725 330 600 460 600 460 C 600 460 475 330 475 256 C 475 206 520 150 600 150 Z" fill="#d4af37"/>
+  <circle cx="600" cy="258" r="78" fill="#0f1116"/>
+
+  <g transform="translate(600 258)">
+    <path d="M-40 -6 L-14 -6 L4 10 L26 -10 L40 4 L10 34 L-14 14 L-40 14 Z" fill="none" stroke="#d4af37" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

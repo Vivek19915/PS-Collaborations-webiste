@@ -7,7 +7,17 @@ import { cn } from "@/lib/utils";
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <Card className="group flex h-full flex-col border border-border/70 ring-0 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/5">
+    <Card className="group flex h-full flex-col overflow-hidden border border-border/70 ring-0 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/5">
+      {post.coverImage ? (
+        <Link href={`/blog/${post.slug}`} className="block overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local, pre-sized SVG illustration; raster optimization isn't needed */}
+          <img
+            src={post.coverImage}
+            alt={post.coverImageAlt ?? ""}
+            className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        </Link>
+      ) : null}
       <CardHeader>
         <span
           className={cn(

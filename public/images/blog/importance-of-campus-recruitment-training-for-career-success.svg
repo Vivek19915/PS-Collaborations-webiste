@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An upward growth chart topped with a graduation cap, symbolizing career success through campus recruitment training">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="320" r="280" fill="url(#glow)"/>
+
+  <!-- baseline -->
+  <line x1="260" y1="460" x2="940" y2="460" stroke="#d4af37" stroke-width="3" opacity="0.5"/>
+
+  <!-- growth bars -->
+  <rect x="330" y="400" width="70" height="60" rx="6" fill="#0f1116" stroke="#d4af37" stroke-width="3"/>
+  <rect x="460" y="350" width="70" height="110" rx="6" fill="#0f1116" stroke="#d4af37" stroke-width="3"/>
+  <rect x="590" y="280" width="70" height="180" rx="6" fill="#0f1116" stroke="#d4af37" stroke-width="3"/>
+  <rect x="720" y="200" width="70" height="260" rx="6" fill="#d4af37"/>
+
+  <!-- trend line -->
+  <polyline points="365,400 495,350 625,280 755,200" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="755" cy="200" r="10" fill="#f8fafc"/>
+
+  <!-- graduation cap above the tallest bar -->
+  <g transform="translate(755 140)">
+    <path d="M-70 0 L0 -32 L70 0 L0 32 Z" fill="#d4af37"/>
+    <rect x="-18" y="6" width="36" height="34" rx="6" fill="#0f1116" stroke="#d4af37" stroke-width="3"/>
+    <line x1="52" y1="4" x2="52" y2="46" stroke="#d4af37" stroke-width="3"/>
+    <circle cx="52" cy="50" r="5" fill="#d4af37"/>
+  </g>
+</svg>

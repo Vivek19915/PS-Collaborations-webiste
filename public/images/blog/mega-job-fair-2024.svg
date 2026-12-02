@@ -1,0 +1,30 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rows of job fair booths with a flag, symbolizing the Mega Job Fair 2024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="320" r="280" fill="url(#glow)"/>
+  <line x1="260" y1="480" x2="940" y2="480" stroke="#d4af37" stroke-width="3" opacity="0.5"/>
+
+  <g id="booth">
+    <path d="M-60 0 L0 -60 L60 0 Z" fill="#d4af37"/>
+    <rect x="-60" y="0" width="120" height="90" fill="#0f1116" stroke="#d4af37" stroke-width="4"/>
+    <rect x="-20" y="30" width="40" height="60" fill="#d4af37"/>
+  </g>
+  <use href="#booth" transform="translate(360 390)"/>
+  <use href="#booth" transform="translate(600 390) scale(1.15)"/>
+  <use href="#booth" transform="translate(840 390)"/>
+
+  <g transform="translate(600 160)">
+    <line x1="0" y1="0" x2="0" y2="100" stroke="#d4af37" stroke-width="6"/>
+    <path d="M0 0 L90 24 L0 48 Z" fill="#f8fafc" opacity="0.85"/>
+    <text x="45" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0a0a0a">2024</text>
+  </g>
+</svg>

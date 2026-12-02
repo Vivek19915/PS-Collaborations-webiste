@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.excerpt,
       publishedTime: post.date,
       url: `${SITE.url}/blog/${post.slug}`,
+      images: post.coverImage ? [{ url: post.coverImage }] : undefined,
     },
   };
 }
@@ -104,6 +105,26 @@ export default async function BlogPostPage({ params }: Props) {
               <span>By {SITE.name}</span>
             </div>
           </Reveal>
+
+          {post.detailImage ? (
+            <Reveal delay={0.04}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- source photo's own aspect ratio varies; no cropping, so no raster optimization needed */}
+              <img
+                src={post.detailImage}
+                alt={post.detailImageAlt ?? post.coverImageAlt ?? ""}
+                className="mt-8 h-auto w-full rounded-xl object-contain"
+              />
+            </Reveal>
+          ) : post.coverImage ? (
+            <Reveal delay={0.04}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- local, pre-sized SVG illustration; raster optimization isn't needed */}
+              <img
+                src={post.coverImage}
+                alt={post.coverImageAlt ?? ""}
+                className="mt-8 aspect-[1200/630] w-full rounded-xl object-cover"
+              />
+            </Reveal>
+          ) : null}
 
           <Reveal delay={0.08}>
             <div className="mt-8">

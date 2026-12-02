@@ -1,0 +1,31 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A checklist combined with an upward arrow, symbolizing judging a CRT program's results">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="260" fill="url(#glow)"/>
+
+  <rect x="420" y="190" width="240" height="300" rx="16" fill="#0f1116" stroke="#d4af37" stroke-width="5"/>
+  <rect x="480" y="170" width="120" height="36" rx="10" fill="#d4af37"/>
+  <g stroke-linecap="round">
+    <rect x="450" y="240" width="24" height="24" rx="5" fill="none" stroke="#d4af37" stroke-width="4"/>
+    <path d="M456 252 L463 259 L472 244" fill="none" stroke="#d4af37" stroke-width="4"/>
+    <line x1="490" y1="252" x2="620" y2="252" stroke="#f8fafc" stroke-width="5" opacity="0.7"/>
+    <rect x="450" y="300" width="24" height="24" rx="5" fill="none" stroke="#d4af37" stroke-width="4"/>
+    <path d="M456 312 L463 319 L472 304" fill="none" stroke="#d4af37" stroke-width="4"/>
+    <line x1="490" y1="312" x2="600" y2="312" stroke="#f8fafc" stroke-width="5" opacity="0.55"/>
+    <rect x="450" y="360" width="24" height="24" rx="5" fill="none" stroke="#d4af37" stroke-width="4"/>
+    <path d="M456 372 L463 379 L472 364" fill="none" stroke="#d4af37" stroke-width="4"/>
+    <line x1="490" y1="372" x2="620" y2="372" stroke="#f8fafc" stroke-width="5" opacity="0.4"/>
+  </g>
+
+  <polyline points="760,440 820,360 870,400 940,270" fill="none" stroke="#d4af37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M905 265 L945 260 L950 300 Z" fill="#d4af37"/>
+</svg>

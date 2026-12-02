@@ -1,0 +1,36 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A speech bubble with sound waves, symbolizing spoken English and communication training">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="260" fill="url(#glow)"/>
+
+  <!-- speech bubble -->
+  <path d="M440 190 h320 a40 40 0 0 1 40 40 v150 a40 40 0 0 1 -40 40 h-180 l-60 70 v-70 h-80 a40 40 0 0 1 -40 -40 v-150 a40 40 0 0 1 40 -40 z"
+        fill="#0f1116" stroke="#d4af37" stroke-width="4"/>
+
+  <!-- sound wave bars inside the bubble -->
+  <g stroke="#d4af37" stroke-width="10" stroke-linecap="round">
+    <line x1="500" y1="290" x2="500" y2="320"/>
+    <line x1="545" y1="260" x2="545" y2="350"/>
+    <line x1="590" y1="275" x2="590" y2="335"/>
+    <line x1="635" y1="245" x2="635" y2="365"/>
+    <line x1="680" y1="275" x2="680" y2="335"/>
+    <line x1="725" y1="290" x2="725" y2="320"/>
+  </g>
+
+  <!-- small secondary bubble: the listener -->
+  <circle cx="860" cy="430" r="46" fill="none" stroke="#f8fafc" stroke-width="3" opacity="0.5"/>
+  <path d="M842 420 a18 14 0 0 1 36 0" fill="none" stroke="#f8fafc" stroke-width="3" opacity="0.5"/>
+
+  <g fill="#d4af37" opacity="0.18">
+    <circle cx="110" cy="520" r="3"/><circle cx="150" cy="520" r="3"/><circle cx="110" cy="480" r="3"/>
+  </g>
+</svg>

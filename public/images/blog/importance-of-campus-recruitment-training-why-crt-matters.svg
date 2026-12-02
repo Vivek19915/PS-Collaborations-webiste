@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two puzzle pieces connecting, symbolizing why CRT matters in bridging education and employment">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="260" fill="url(#glow)"/>
+
+  <path d="M420 230 h130 a26 26 0 0 1 0 52 a26 26 0 0 0 0 52 h-130 Z" fill="#0f1116" stroke="#d4af37" stroke-width="5"/>
+  <path d="M780 230 h-130 a26 26 0 0 0 0 52 a26 26 0 0 1 0 52 h130 Z" fill="#d4af37"/>
+  <text x="600" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#f8fafc" opacity="0.8">+</text>
+</svg>

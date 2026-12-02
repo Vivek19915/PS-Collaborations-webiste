@@ -1,0 +1,25 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A question mark orbited by small icons, symbolizing a complete guide to what CRT is">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="260" fill="url(#glow)"/>
+
+  <circle cx="600" cy="300" r="120" fill="#0f1116" stroke="#d4af37" stroke-width="6"/>
+  <text x="600" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="150" font-weight="700" fill="#d4af37">?</text>
+
+  <circle cx="600" cy="300" r="200" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.4" stroke-dasharray="3 10"/>
+
+  <g fill="#d4af37">
+    <path d="M400 150 L372 134 L372 166 Z"/>
+    <circle cx="820" cy="190" r="22"/>
+    <rect x="370" y="420" width="44" height="34" rx="6"/>
+  </g>
+</svg>

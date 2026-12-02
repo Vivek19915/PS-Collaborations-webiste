@@ -1,0 +1,25 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A shield with a checkmark, symbolizing an industry-ready placement program">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="260" fill="url(#glow)"/>
+
+  <path d="M600 140 L740 190 V330 C740 420 680 470 600 500 C520 470 460 420 460 330 V190 Z"
+        fill="#0f1116" stroke="#d4af37" stroke-width="6"/>
+  <path d="M600 170 L712 210 V328 C712 400 663 442 600 468 C537 442 488 400 488 328 V210 Z"
+        fill="none" stroke="#d4af37" stroke-width="2" opacity="0.5"/>
+  <path d="M545 320 L585 362 L665 272" fill="none" stroke="#d4af37" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g fill="#d4af37" opacity="0.18">
+    <circle cx="150" cy="500" r="3"/><circle cx="190" cy="500" r="3"/><circle cx="150" cy="460" r="3"/>
+    <circle cx="1050" cy="130" r="3"/><circle cx="1010" cy="130" r="3"/><circle cx="1050" cy="170" r="3"/>
+  </g>
+</svg>

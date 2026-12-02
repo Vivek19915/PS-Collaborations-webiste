@@ -11,3 +11,7 @@ export function h(text: string): BlogContentBlock {
 export function l(items: string[]): BlogContentBlock {
   return { type: "list", items };
 }
+
+export function img(src: string, alt: string): BlogContentBlock {
+  return { type: "image", src, alt };
+}
