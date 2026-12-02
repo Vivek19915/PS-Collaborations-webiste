@@ -12,6 +12,8 @@ export const BATCH_1: BlogPost[] = [
     readingTime: "4 min read",
     coverImage: "/images/blog/2026-new-year-goal-join-crt-programs.svg",
     coverImageAlt: "Join CRT programs",
+    detailImage: "/images/blog/2026-new-year-goal-join-crt-programs-photo.jpg",
+    detailImageAlt: "join CRT programs",
     content: [
       p(
         "The beginning of a new year is the perfect time to set meaningful goals, and 2026 should be the year you focus seriously on your career. With the job market becoming increasingly competitive, students and fresh graduates must go beyond academic qualifications to secure employment. One of the smartest New Year goals for 2026 is to join CRT programs (Campus Recruitment Training programs) that prepare you to become job-ready. These programs focus on developing the skills that companies actually look for during campus placements and recruitment drives."
@@ -54,6 +56,8 @@ export const BATCH_1: BlogPost[] = [
     readingTime: "7 min read",
     coverImage: "/images/blog/how-to-prepare-for-campus-placements-final-year-guide.svg",
     coverImageAlt: "How to prepare for campus placements in final year",
+    detailImage: "/images/blog/how-to-prepare-for-campus-placements-final-year-guide-photo.png",
+    detailImageAlt: "how to prepare for campus placements in final year",
     content: [
       p(
         "Final year is the most critical phase in a student's academic journey, especially for engineering and degree students aiming to secure a job through campus recruitment. Many students feel confused and anxious about how to prepare for campus placements in final year, as they must balance academics, projects, and placement preparation at the same time. Proper planning, consistent practice, and expert guidance can make this process smooth and successful. Understanding the placement process early and preparing strategically helps students gain confidence and perform better in every recruitment stage."
@@ -102,6 +106,9 @@ export const BATCH_1: BlogPost[] = [
     coverImage:
       "/images/blog/how-to-choose-best-placement-coaching-engineering-degree-students.svg",
     coverImageAlt: "Best placement coaching for engineering & degree students",
+    detailImage:
+      "/images/blog/how-to-choose-best-placement-coaching-engineering-degree-students-photo.png",
+    detailImageAlt: "best placement coaching for engineering & degree students",
     content: [
       p(
         "In today's highly competitive job market, simply completing an engineering or degree course is no longer enough to secure a well-paid job. Companies are looking for candidates who are industry-ready, confident, and equipped with strong technical as well as soft skills. This is why choosing the best placement coaching for engineering & degree students has become a crucial step for students who want to succeed in campus placements and off-campus hiring drives. A professional placement coaching institute bridges the gap between academic knowledge and corporate expectations, helping students transform into employable professionals."
@@ -149,6 +156,8 @@ export const BATCH_1: BlogPost[] = [
     readingTime: "5 min read",
     coverImage: "/images/blog/what-is-campus-recruitment-process-for-freshers.svg",
     coverImageAlt: "What is a campus recruitment process?",
+    detailImage: "/images/blog/what-is-campus-recruitment-process-for-freshers-photo.png",
+    detailImageAlt: "What is a campus recruitment process?",
     content: [
       p(
         "What is a campus recruitment process? It is a structured hiring method where companies visit colleges and universities to recruit fresh talent directly from campus. This process helps organizations identify skilled students before graduation while providing students with early career opportunities. Campus recruitment is widely used by IT companies, manufacturing firms, consulting organizations, and startups to hire entry-level professionals who are job-ready. Understanding the campus recruitment process is essential for students aiming to secure placements during their academic journey."
@@ -209,6 +218,8 @@ export const BATCH_1: BlogPost[] = [
     readingTime: "5 min read",
     coverImage: "/images/blog/spoken-english-communication-training-for-placements.svg",
     coverImageAlt: "Spoken English and communication training for placements",
+    detailImage: "/images/blog/spoken-english-communication-training-for-placements-photo.png",
+    detailImageAlt: "Spoken English and communication training for placements",
     content: [
       p(
         "In today's competitive job market, academic qualifications alone are no longer sufficient to secure a good placement. Employers are increasingly looking for candidates who can communicate confidently, express ideas clearly, and perform well in interviews. This is where spoken English and communication training for placements plays a crucial role. Strong communication skills not only help candidates crack interviews but also prepare them for real-world professional environments. At PS Collaborations, students are trained to bridge the gap between knowledge and employability through structured and placement-focused communication programs."
@@ -253,6 +264,9 @@ export const BATCH_1: BlogPost[] = [
     coverImage:
       "/images/blog/why-choosing-placement-focused-training-institute-is-smartest-career-decision.svg",
     coverImageAlt: "Why choosing a placement-focused training institute is the smartest career decision",
+    detailImage:
+      "/images/blog/why-choosing-placement-focused-training-institute-is-smartest-career-decision-photo.jpg",
+    detailImageAlt: "placement-focused training institute",
     content: [
       p(
         "In today's competitive job market, earning a degree alone is no longer enough to secure a good job. Employers are looking for candidates who are job-ready, confident, and equipped with practical skills. This is why the demand for a placement-focused training institute is growing rapidly among students and fresh graduates. Such institutes are designed to bridge the gap between academic learning and real-world job requirements by focusing on skills, performance, and placement outcomes."
@@ -302,6 +316,8 @@ export const BATCH_1: BlogPost[] = [
     readingTime: "6 min read",
     coverImage: "/images/blog/importance-of-campus-recruitment-training-for-career-success.svg",
     coverImageAlt: "Importance of campus recruitment training",
+    detailImage: "/images/blog/importance-of-campus-recruitment-training-for-career-success-photo.png",
+    detailImageAlt: "importance of campus recruitment training",
     content: [
       p(
         "In today's highly competitive job market, academic knowledge alone is not enough to secure a good placement. Companies visiting campuses expect students to be industry-ready, confident, and skilled in multiple areas beyond textbooks. This is where the importance of campus recruitment training becomes clearly visible. Campus recruitment training bridges the gap between education and employment by preparing students with the right skills, mindset, and confidence needed to crack campus interviews successfully."
