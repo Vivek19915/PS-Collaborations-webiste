@@ -3,13 +3,73 @@
 import * as React from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Briefcase, MapPin, Clock, ArrowRight } from "lucide-react";
+import { Briefcase, MapPin, Clock, Wallet, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ApplyDrawer } from "@/components/apply-drawer";
 import { CAREER_ROLES, CAREER_CATEGORIES, type CareerRole } from "@/lib/site-config";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
+
+function JobCard({ role, onApply }: { role: CareerRole; onApply: (role: CareerRole) => void }) {
+  return (
+    <div className="flex h-full flex-col rounded-xl border border-border/70 bg-white p-6">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-heading text-lg font-semibold text-brand-navy">
+          <Link href={`/careers/${role.id}`} className="hover:text-brand-indigo">
+            {role.title}
+          </Link>
+        </h3>
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
+          {role.isNew ? (
+            <Badge className="bg-accent text-brand-indigo">New</Badge>
+          ) : null}
+          <Badge variant="secondary">{role.category}</Badge>
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-500">
+        <span className="flex items-center gap-1.5">
+          <MapPin className="size-3.5" />
+          {role.location}
+        </span>
+        <span className="flex items-center gap-1.5">
+          <Briefcase className="size-3.5" />
+          {role.type}
+        </span>
+        <span className="flex items-center gap-1.5">
+          <Clock className="size-3.5" />
+          {role.experience}
+        </span>
+        {role.salary ? (
+          <span className="flex items-center gap-1.5">
+            <Wallet className="size-3.5" />
+            {role.salary}
+          </span>
+        ) : null}
+      </div>
+
+      <p className="mt-4 text-sm leading-relaxed text-slate-600">{role.description}</p>
+
+      <div className="mt-5 flex items-center justify-between gap-3">
+        <Button
+          onClick={() => onApply(role)}
+          className="bg-brand-indigo text-black hover:bg-brand-indigo-hover"
+        >
+          Apply Now
+          <ArrowRight className="size-4" />
+        </Button>
+        <Link
+          href={`/careers/${role.id}`}
+          className="flex items-center gap-1 text-sm font-semibold text-brand-indigo hover:text-brand-indigo-hover"
+        >
+          More Details
+          <ArrowRight className="size-4" />
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export function CareersClient() {
   const searchParams = useSearchParams();
@@ -23,6 +83,8 @@ export function CareersClient() {
   const [selectedRole, setSelectedRole] = React.useState<CareerRole | null>(null);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
+  const latestRoles = React.useMemo(() => CAREER_ROLES.filter((role) => role.isNew), []);
+
   const filteredRoles = React.useMemo(() => {
     if (category === "All") return CAREER_ROLES;
     return CAREER_ROLES.filter((role) => role.category === category);
@@ -35,6 +97,27 @@ export function CareersClient() {
 
   return (
     <>
+      {latestRoles.length > 0 && (
+        <div className="mb-16">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-sm font-semibold uppercase tracking-wide text-brand-indigo">
+              Latest Openings
+            </span>
+            <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
+              Just added — across our client and partner companies
+            </h2>
+          </div>
+
+          <RevealGroup className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {latestRoles.map((role, index) => (
+              <Reveal key={role.id} delay={Math.min(index, 5) * 0.04}>
+                <JobCard role={role} onApply={handleApply} />
+              </Reveal>
+            ))}
+          </RevealGroup>
+        </div>
+      )}
+
       <div className="flex justify-start overflow-x-auto px-4 pb-1 sm:justify-center">
         <Tabs value={category} onValueChange={setCategory}>
           <TabsList className="h-auto! w-max gap-1 bg-muted p-1.5">
@@ -52,60 +135,13 @@ export function CareersClient() {
       </div>
 
       <p className="mt-4 text-center text-xs font-medium text-slate-500">
-        All roles are full-time and based in Hyderabad, India.
+        Roles span PS Collaborations and its client/partner companies, mostly based in Hyderabad with some remote and other-city opportunities.
       </p>
 
       <RevealGroup className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filteredRoles.map((role, index) => (
-          <Reveal key={role.id} delay={index * 0.04}>
-            <div className="flex h-full flex-col rounded-xl border border-border/70 bg-white p-6">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-heading text-lg font-semibold text-brand-navy">
-                  <Link href={`/careers/${role.id}`} className="hover:text-brand-indigo">
-                    {role.title}
-                  </Link>
-                </h3>
-                <Badge variant="secondary" className="shrink-0">
-                  {role.category}
-                </Badge>
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-500">
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="size-3.5" />
-                  {role.location}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Briefcase className="size-3.5" />
-                  {role.type}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Clock className="size-3.5" />
-                  {role.experience}
-                </span>
-              </div>
-
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                {role.description}
-              </p>
-
-              <div className="mt-5 flex items-center justify-between gap-3">
-                <Button
-                  onClick={() => handleApply(role)}
-                  className="bg-brand-indigo text-black hover:bg-brand-indigo-hover"
-                >
-                  Apply Now
-                  <ArrowRight className="size-4" />
-                </Button>
-                <Link
-                  href={`/careers/${role.id}`}
-                  className="flex items-center gap-1 text-sm font-semibold text-brand-indigo hover:text-brand-indigo-hover"
-                >
-                  More Details
-                  <ArrowRight className="size-4" />
-                </Link>
-              </div>
-            </div>
+          <Reveal key={role.id} delay={Math.min(index, 5) * 0.04}>
+            <JobCard role={role} onApply={handleApply} />
           </Reveal>
         ))}
 

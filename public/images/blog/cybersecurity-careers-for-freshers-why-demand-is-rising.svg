@@ -1,0 +1,24 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A shield with a lock at its center, symbolizing cybersecurity careers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="315" r="270" fill="url(#glow)"/>
+
+  <path d="M600 150 L740 205 L740 345 C740 440 680 490 600 520 C520 490 460 440 460 345 L460 205 Z"
+        fill="#0f1116" stroke="#d4af37" stroke-width="6"/>
+
+  <g transform="translate(600 345)">
+    <rect x="-42" y="-10" width="84" height="70" rx="10" fill="#d4af37"/>
+    <path d="M-26 -10 L-26 -38 A26 26 0 0 1 26 -38 L26 -10" fill="none" stroke="#d4af37" stroke-width="12"/>
+    <circle cx="0" cy="22" r="10" fill="#0a0a0a"/>
+    <rect x="-4" y="22" width="8" height="22" fill="#0a0a0a"/>
+  </g>
+</svg>

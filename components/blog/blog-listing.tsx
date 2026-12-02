@@ -1,10 +1,11 @@
-import { getPostsForPage, TOTAL_PAGES } from "@/lib/blog";
-import { BlogCard } from "@/components/blog/blog-card";
-import { BlogPagination } from "@/components/blog/blog-pagination";
-import { Reveal, RevealGroup } from "@/components/motion/reveal";
+import { getPostsForPage, getAllPostSummaries, getAllTags, TOTAL_PAGES } from "@/lib/blog";
+import { BlogExplorer } from "@/components/blog/blog-explorer";
+import { Reveal } from "@/components/motion/reveal";
 
 export function BlogListing({ page }: { page: number }) {
   const posts = getPostsForPage(page);
+  const allPosts = getAllPostSummaries();
+  const tags = getAllTags();
 
   return (
     <section className="bg-background py-16 sm:py-20">
@@ -24,15 +25,13 @@ export function BlogListing({ page }: { page: number }) {
           </div>
         </Reveal>
 
-        <RevealGroup className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, index) => (
-            <Reveal key={post.slug} delay={Math.min(index, 5) * 0.05}>
-              <BlogCard post={post} />
-            </Reveal>
-          ))}
-        </RevealGroup>
-
-        <BlogPagination currentPage={page} totalPages={TOTAL_PAGES} />
+        <BlogExplorer
+          pagePosts={posts}
+          allPosts={allPosts}
+          tags={tags}
+          currentPage={page}
+          totalPages={TOTAL_PAGES}
+        />
       </div>
     </section>
   );

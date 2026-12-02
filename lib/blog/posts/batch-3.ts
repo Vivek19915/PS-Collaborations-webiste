@@ -7,6 +7,7 @@ export const BATCH_3: BlogPost[] = [
     title: "Campus Recruitment Training Programs: Your Guide to Choosing the Best Placement Coaching",
     date: "2025-12-01",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Coaching Institutes"],
     excerpt:
       "A side-by-side framework for comparing CRT programs when every brochure claims to offer the same things.",
     readingTime: "5 min read",
@@ -48,6 +49,7 @@ export const BATCH_3: BlogPost[] = [
     title: "Campus Recruitment Training for MBA Students",
     date: "2025-11-29",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "MBA"],
     excerpt:
       "What an MBA-specific CRT curriculum should cover, module by module, from summer internship conversion through final placement.",
     readingTime: "8 min read",
@@ -150,6 +152,7 @@ export const BATCH_3: BlogPost[] = [
     title: "Importance of Campus Recruitment Training | Why CRT Matters",
     date: "2025-11-27",
     category: "Campus Recruitment Training",
+    tags: ["CRT"],
     excerpt:
       "Why colleges increasingly partner with external CRT providers instead of relying solely on in-house placement cells.",
     readingTime: "6 min read",
@@ -204,6 +207,7 @@ export const BATCH_3: BlogPost[] = [
     title: "Campus Placement Training in Ameerpet, Hyderabad",
     date: "2025-11-25",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Hyderabad", "Ameerpet"],
     excerpt:
       "Ameerpet's density of training institutes makes it a natural hub for placement coaching — here's what to know if you're considering training in the area.",
     readingTime: "5 min read",
@@ -237,6 +241,7 @@ export const BATCH_3: BlogPost[] = [
     title: "What Is a Campus Recruitment Process? A Complete Guide",
     date: "2025-11-24",
     category: "Career Prep",
+    tags: ["Career Tips", "CRT"],
     excerpt:
       "A look at campus recruitment from the recruiter's side — how companies plan, run, and evaluate a campus drive.",
     readingTime: "7 min read",
@@ -341,6 +346,7 @@ export const BATCH_3: BlogPost[] = [
     title: "Top CRT Services in Hyderabad",
     date: "2025-11-23",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Hyderabad"],
     excerpt:
       "CRT in Hyderabad comes in a few distinct formats — college-integrated programs, standalone coaching centers, and corporate-sponsored bootcamps. Here's how they differ.",
     readingTime: "7 min read",
@@ -411,6 +417,7 @@ export const BATCH_3: BlogPost[] = [
     title: "Best CRT Institutes in Vijayawada",
     date: "2025-11-22",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Vijayawada", "Coaching Institutes"],
     excerpt:
       "What students in Vijayawada should look for in a CRT institute, including when it makes sense to train with a Hyderabad-based provider remotely.",
     readingTime: "6 min read",
@@ -502,6 +509,7 @@ export const BATCH_3: BlogPost[] = [
     title: "What's Inside Our Campus Recruitment Training Brochure",
     date: "2025-11-21",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Brochure"],
     excerpt:
       "A plain breakdown of what's covered in our CRT program brochure, module by module, for students deciding whether to request one.",
     readingTime: "5 min read",
@@ -563,6 +571,7 @@ export const BATCH_3: BlogPost[] = [
     title: "Best Institutes for Campus Recruitment Training",
     date: "2025-11-20",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Coaching Institutes"],
     excerpt:
       "A shortlisting checklist for comparing CRT institutes against each other, wherever you're based.",
     readingTime: "8 min read",
@@ -651,6 +660,7 @@ export const BATCH_3: BlogPost[] = [
     title: "What Is Campus Recruitment Training? A Complete Guide",
     date: "2025-11-19",
     category: "Campus Recruitment Training",
+    tags: ["CRT"],
     excerpt:
       "If you've never heard the term before, here's what Campus Recruitment Training actually is, where it came from, and why it exists alongside a regular degree.",
     readingTime: "7 min read",

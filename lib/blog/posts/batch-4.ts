@@ -7,6 +7,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Campus Recruitment Training and Placements at PS Collaborations",
     date: "2025-11-17",
     category: "Company News",
+    tags: ["Company News", "CRT", "Placements"],
     excerpt:
       "How training and staffing connect under one roof at PS Collaborations, and why that pipeline matters for students coming through our CRT programs.",
     readingTime: "8 min read",
@@ -84,6 +85,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Best CRT Classes for Final Year Students: Complete Placement Training Guide for 2025",
     date: "2025-11-17",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Final Year"],
     excerpt:
       "A practical look at class formats, schedules, and batch structures to consider when picking CRT classes as a final-year student.",
     readingTime: "8 min read",
@@ -182,6 +184,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Best CRT Program for Students: Complete Guide to Campus Recruitment Training",
     date: "2025-11-14",
     category: "Campus Recruitment Training",
+    tags: ["CRT"],
     excerpt:
       "Most advice covers how to choose a CRT program going in. Here's a complete look at what a CRT program actually is, what it covers, and who it's for.",
     readingTime: "8 min read",
@@ -278,6 +281,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Best Campus Recruitment Training in Hyderabad — Get Ready to Land Your Dream Job!",
     date: "2025-11-13",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Hyderabad"],
     excerpt:
       "Hyderabad's placement training options span several hubs across the city. Here's a complete look at what to expect and how to choose.",
     readingTime: "8 min read",
@@ -375,6 +379,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Inside a Campus Recruitment Training Program: A Week-by-Week Look",
     date: "2025-11-07",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Program Structure"],
     excerpt:
       "What an actual week in a structured CRT program looks like, from aptitude drills to mock interviews.",
     readingTime: "5 min read",
@@ -406,6 +411,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Campus Recruitment Training Program",
     date: "2025-11-12",
     category: "Campus Recruitment Training",
+    tags: ["CRT"],
     excerpt:
       "An overview of what a Campus Recruitment Training Program covers, who it's for, and the benefits it offers students preparing for placements.",
     readingTime: "4 min read",
@@ -474,6 +480,7 @@ export const BATCH_4: BlogPost[] = [
     title: "\"I Am a Recruiter\" — A Role-Reversal Hiring Event at T-Hub",
     date: "2024-09-02",
     category: "Events & Hiring Drives",
+    tags: ["Events", "Hiring Events"],
     excerpt:
       "Our HR representative joined this role-reversal recruiter event at T-Hub, Hyderabad — a dynamic session connecting talent acquisition professionals across the industry.",
     readingTime: "4 min read",
@@ -519,6 +526,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Mega Job Fair 2024: A Recap",
     date: "2024-08-21",
     category: "Events & Hiring Drives",
+    tags: ["Events", "Job Fairs"],
     excerpt:
       "PS Collaborations' Mega Job Fair 2024 at Red Rose Palace, Nampally, brought job seekers and employers together for walk-in interviews across IT and non-IT sectors.",
     readingTime: "4 min read",
@@ -564,6 +572,7 @@ export const BATCH_4: BlogPost[] = [
     title: "Job Mela, Rasoolpura: A Recap",
     date: "2024-08-10",
     category: "Events & Hiring Drives",
+    tags: ["Events", "Job Fairs"],
     excerpt:
       "A smaller, neighborhood-focused hiring drive in Rasoolpura aimed at entry-level operations and voice/support roles.",
     readingTime: "3 min read",

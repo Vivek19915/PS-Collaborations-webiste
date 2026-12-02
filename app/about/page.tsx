@@ -135,7 +135,7 @@ export default function AboutPage() {
               return (
                 <Reveal key={stage.step} delay={index * 0.06}>
                   <div className="relative h-full rounded-xl border border-border/70 bg-white p-6">
-                    <span className="font-heading text-4xl font-bold text-slate-200">
+                    <span className="font-heading text-4xl font-bold text-brand-navy">
                       {stage.step}
                     </span>
                     <span className="mt-4 flex size-10 items-center justify-center rounded-lg bg-accent text-brand-indigo">

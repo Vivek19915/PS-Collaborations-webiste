@@ -7,6 +7,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Industry-Ready Placement Program for Fresh Graduates",
     date: "2025-12-15",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements"],
     excerpt:
       "\"Industry-ready\" should describe a specific set of outcomes, not a marketing phrase. Here's what that looks like in an actual program.",
     readingTime: "8 min read",
@@ -99,6 +100,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Top-Rated CRT Coaching for MBA Students",
     date: "2025-12-13",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "MBA", "Coaching Institutes"],
     excerpt:
       "MBA placements test differently than engineering placements — more case-based, more interview-heavy. Here's what CRT coaching should emphasize for MBA cohorts.",
     readingTime: "6 min read",
@@ -147,6 +149,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Effective Campus Recruitment Training Tips for Final Year Students",
     date: "2025-12-11",
     category: "Career Prep",
+    tags: ["Career Tips", "CRT", "Final Year"],
     excerpt:
       "Practical, specific tips — not generic encouragement — for final-year students going through CRT ahead of placement season.",
     readingTime: "7 min read",
@@ -209,6 +212,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Crack Your Dream Job with the Best CRT Coaching Institute",
     date: "2025-12-09",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Coaching Institutes"],
     excerpt:
       "\"Dream job\" preparation looks different depending on how competitive your target companies are. Here's how to calibrate your CRT coaching accordingly.",
     readingTime: "6 min read",
@@ -251,6 +255,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Best Placement-Focused Training for Freshers",
     date: "2025-12-08",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Freshers"],
     excerpt:
       "What separates genuinely effective placement training for freshers from a generic certificate course — and how to tell the difference before enrolling.",
     readingTime: "4 min read",
@@ -281,6 +286,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Job-Oriented Placement Program at PS Collaborations: Build Skills, Boost Employability & Get Hired",
     date: "2025-12-05",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Engineering Students"],
     excerpt:
       "Inside the full curriculum of PS Collaborations' job-oriented placement program — aptitude, communication, optional technical tracks, personality development, and placement support.",
     readingTime: "9 min read",
@@ -429,6 +435,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Job-Oriented Placement Program for Degree Graduates",
     date: "2025-12-05",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Degree Students"],
     excerpt:
       "B.Com, B.Sc, and BA graduates face a different placement path than engineering students. Here's what a job-oriented program should cover for them.",
     readingTime: "6 min read",
@@ -474,6 +481,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Campus Placement Coaching for Freshers",
     date: "2025-12-04",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Freshers", "Coaching Institutes"],
     excerpt:
       "An overview of what campus placement coaching typically includes, for freshers evaluating it for the first time.",
     readingTime: "6 min read",
@@ -522,6 +530,7 @@ export const BATCH_2: BlogPost[] = [
     title: "PS Collaborations: Affordable CRT Training",
     date: "2025-12-03",
     category: "Company News",
+    tags: ["Company News", "CRT"],
     excerpt:
       "Why we've kept CRT training accessible on cost, and what we didn't cut corners on to do it.",
     readingTime: "5 min read",
@@ -555,6 +564,7 @@ export const BATCH_2: BlogPost[] = [
     title: "Professional CRT Coaching for Engineering Students",
     date: "2025-12-02",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Coaching Institutes", "Engineering Students"],
     excerpt:
       "What \"professional\" should mean in the context of CRT coaching for engineering students — and how to verify it before enrolling.",
     readingTime: "4 min read",

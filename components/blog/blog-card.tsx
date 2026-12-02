@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import type { BlogPost } from "@/lib/blog";
+import type { BlogSummary } from "@/lib/blog";
 import { formatBlogDate, BLOG_CATEGORY_STYLES } from "@/lib/blog";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({ post }: { post: BlogSummary }) {
   return (
     <Card className="group flex h-full flex-col overflow-hidden border border-border/70 ring-0 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/5">
       {post.coverImage ? (

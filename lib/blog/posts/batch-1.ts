@@ -7,6 +7,7 @@ export const BATCH_1: BlogPost[] = [
     title: "2026 New Year Goal: Join a Campus Recruitment Training Program",
     date: "2025-12-31",
     category: "Company News",
+    tags: ["Company News", "CRT", "2026 Goals"],
     excerpt:
       "Make 2026 the year you stop treating placements as a last-semester scramble. Here's why a structured CRT program belongs at the top of your New Year goal list.",
     readingTime: "4 min read",
@@ -51,6 +52,7 @@ export const BATCH_1: BlogPost[] = [
     title: "How to Prepare for Campus Placements in Final Year: A Complete Guide for Students",
     date: "2025-12-30",
     category: "Career Prep",
+    tags: ["Career Tips", "Placements", "Final Year"],
     excerpt:
       "A semester-by-semester breakdown of what final-year students should actually be doing to prepare for campus placements — not just what to study, but when.",
     readingTime: "7 min read",
@@ -100,6 +102,7 @@ export const BATCH_1: BlogPost[] = [
     title: "How to Choose the Best Placement Coaching for Engineering & Degree Students",
     date: "2025-12-29",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Coaching Institutes", "Degree Students", "Engineering Students"],
     excerpt:
       "B.Tech, B.E, B.Sc, B.Com, BBA — different degrees need different placement coaching. Here's what to actually check before enrolling.",
     readingTime: "6 min read",
@@ -151,6 +154,7 @@ export const BATCH_1: BlogPost[] = [
     title: "What Is a Campus Recruitment Process for Freshers?",
     date: "2025-12-27",
     category: "Career Prep",
+    tags: ["Career Tips", "CRT", "Freshers"],
     excerpt:
       "A plain-language walkthrough of how campus recruitment actually works, for students who are about to go through it for the first time.",
     readingTime: "5 min read",
@@ -213,6 +217,7 @@ export const BATCH_1: BlogPost[] = [
     title: "Spoken English and Communication Training for Placements",
     date: "2025-12-26",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Communication Skills"],
     excerpt:
       "Technical skills get you shortlisted. Communication is what gets you through the interview room. Here's how spoken English training actually fits into placement prep.",
     readingTime: "5 min read",
@@ -258,6 +263,7 @@ export const BATCH_1: BlogPost[] = [
     title: "Why Choosing a Placement-Focused Training Institute Is the Smartest Career Decision",
     date: "2025-12-23",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Coaching Institutes"],
     excerpt:
       "Generic skill courses teach you things. Placement-focused training is built around getting you hired. The distinction matters more than it sounds.",
     readingTime: "5 min read",
@@ -311,6 +317,7 @@ export const BATCH_1: BlogPost[] = [
     title: "Importance of Campus Recruitment Training for Students' Career Success",
     date: "2025-12-19",
     category: "Campus Recruitment Training",
+    tags: ["CRT"],
     excerpt:
       "Academic performance and placement performance are correlated, but they're not the same thing. CRT closes the gap between them.",
     readingTime: "6 min read",
@@ -366,6 +373,7 @@ export const BATCH_1: BlogPost[] = [
     title: "Job-Ready Training for Freshers: The Smart Path to a Successful Career",
     date: "2025-12-18",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Freshers"],
     excerpt:
       "\"Job-ready\" gets used loosely. Here's what it should actually mean for a fresher walking into their first recruitment drive.",
     readingTime: "7 min read",
@@ -444,6 +452,7 @@ export const BATCH_1: BlogPost[] = [
     title: "Campus Recruitment Training Institutes in Hyderabad: A Complete Guide to Placement Success",
     date: "2025-12-17",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Hyderabad", "Coaching Institutes"],
     excerpt:
       "Hyderabad has no shortage of CRT institutes. Here's how to evaluate them and what a complete program should actually include.",
     readingTime: "7 min read",
@@ -507,6 +516,7 @@ export const BATCH_1: BlogPost[] = [
     title: "Placement Training Institute with Interview Preparation at PS Collaborations",
     date: "2025-12-16",
     category: "Campus Recruitment Training",
+    tags: ["CRT", "Placements", "Interview Prep", "Coaching Institutes"],
     excerpt:
       "An inside look at how PS Collaborations structures interview preparation within its placement training programs in Hyderabad.",
     readingTime: "5 min read",

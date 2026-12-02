@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A circuit-brain icon made of connected nodes, symbolizing artificial intelligence skills">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="315" r="270" fill="url(#glow)"/>
+
+  <g stroke="#d4af37" stroke-width="2.5" opacity="0.6" fill="none">
+    <path d="M460 230 L540 190 M540 190 L640 210 M640 210 L720 170 M460 230 L500 310 M540 190 L560 300 M640 210 L660 320 M720 170 L740 300 M500 310 L560 300 M560 300 L660 320 M660 320 L740 300 M500 310 L520 400 M560 300 L580 410 M660 320 L680 405 M740 300 L720 400 M520 400 L580 410 M580 410 L680 405 M680 405 L720 400"/>
+  </g>
+
+  <g fill="#d4af37">
+    <circle cx="460" cy="230" r="9"/>
+    <circle cx="540" cy="190" r="9"/>
+    <circle cx="640" cy="210" r="9"/>
+    <circle cx="720" cy="170" r="9"/>
+    <circle cx="500" cy="310" r="9"/>
+    <circle cx="560" cy="300" r="9"/>
+    <circle cx="660" cy="320" r="9"/>
+    <circle cx="740" cy="300" r="9"/>
+    <circle cx="520" cy="400" r="9"/>
+    <circle cx="580" cy="410" r="9"/>
+    <circle cx="680" cy="405" r="9"/>
+    <circle cx="720" cy="400" r="9"/>
+  </g>
+
+  <g fill="#f8fafc" opacity="0.9">
+    <circle cx="600" cy="300" r="14"/>
+  </g>
+</svg>

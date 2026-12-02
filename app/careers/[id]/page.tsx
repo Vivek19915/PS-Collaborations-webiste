@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Briefcase, MapPin, Clock, Check } from "lucide-react";
+import { Briefcase, MapPin, Clock, Wallet, Check } from "lucide-react";
 import { CAREER_ROLES } from "@/lib/site-config";
 import { Reveal } from "@/components/motion/reveal";
 import { JobApplyButton } from "@/components/job-apply-button";
@@ -62,6 +62,12 @@ export default async function JobDetailPage({
                 <Clock className="size-4" />
                 {role.experience}
               </span>
+              {role.salary ? (
+                <span className="flex items-center gap-1.5">
+                  <Wallet className="size-4" />
+                  {role.salary}
+                </span>
+              ) : null}
             </div>
           </Reveal>
         </div>
