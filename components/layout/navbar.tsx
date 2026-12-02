@@ -4,7 +4,19 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Menu,
+  TrendingUp,
+  Settings,
+  Headphones,
+  Award,
+  Code2,
+  Layers,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -19,8 +31,17 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { NAV_MENU } from "@/lib/site-config";
+import { NAV_MENU, SERVICE_PILLARS } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+
+const CAREER_MENU_ICONS: Record<string, LucideIcon> = {
+  Sales: TrendingUp,
+  Operations: Settings,
+  "Voice/Support": Headphones,
+  Leadership: Award,
+  Technology: Code2,
+  "All Openings": Layers,
+};
 
 export function Navbar() {
   const pathname = usePathname();
@@ -111,22 +132,93 @@ export function Navbar() {
                   />
                 </Link>
 
-                {isOpen && (
-                  <div className="absolute top-full left-0 pt-2">
-                    <div className="max-h-[70vh] min-w-64 overflow-y-auto rounded-lg border border-border/70 bg-white p-2 shadow-xl">
-                      {item.items.map((sub) => (
-                        <Link
-                          key={sub.href}
-                          href={sub.href}
-                          className="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-accent hover:text-brand-indigo"
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <AnimatePresence>
+                  {isOpen && item.label === "Services" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute top-full left-1/2 -translate-x-1/2 pt-3"
+                    >
+                      <div className="flex w-[min(95vw,980px)] gap-6 rounded-2xl border border-white/10 bg-brand-navy p-6 shadow-2xl">
+                        <div className="grid flex-1 grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+                          {SERVICE_PILLARS.map((service) => (
+                            <Link
+                              key={service.slug}
+                              href={`/services/${service.slug}`}
+                              className="group flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-white/5"
+                              onClick={() => setOpenMenu(null)}
+                            >
+                              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brand-indigo">
+                                <service.icon className="size-4.5" />
+                              </span>
+                              <span>
+                                <span className="block text-sm font-semibold text-white group-hover:text-brand-indigo">
+                                  {service.name}
+                                </span>
+                                <span className="mt-0.5 block text-xs leading-relaxed text-white/50">
+                                  {service.shortDescription}
+                                </span>
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+
+                        <div className="hidden w-56 shrink-0 flex-col justify-between rounded-xl border border-brand-indigo/30 bg-gradient-to-b from-brand-indigo/15 to-transparent p-5 sm:flex">
+                          <div>
+                            <span className="text-[11px] font-semibold tracking-wide text-brand-indigo uppercase">
+                              Not sure where to start?
+                            </span>
+                            <p className="mt-2 text-sm leading-relaxed text-white/70">
+                              Tell us your goal and we&apos;ll recommend the
+                              right engagement model for it.
+                            </p>
+                          </div>
+                          <Link
+                            href="/contact"
+                            className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-md bg-white px-3.5 py-2 text-xs font-semibold text-brand-navy transition-colors hover:bg-white/90"
+                            onClick={() => setOpenMenu(null)}
+                          >
+                            Talk to an expert
+                            <ArrowRight className="size-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {isOpen && item.label !== "Services" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute top-full left-0 pt-3"
+                    >
+                      <div className="grid w-[min(90vw,560px)] grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-brand-navy p-3 shadow-2xl sm:grid-cols-3">
+                        {item.items.map((sub) => {
+                          const Icon = CAREER_MENU_ICONS[sub.label] ?? Layers;
+                          return (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              className="group flex items-center gap-2.5 rounded-lg p-2.5 transition-colors hover:bg-white/5"
+                              onClick={() => setOpenMenu(null)}
+                            >
+                              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brand-indigo">
+                                <Icon className="size-4" />
+                              </span>
+                              <span className="text-sm font-medium text-white/85 group-hover:text-brand-indigo">
+                                {sub.label}
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
+import { InteractiveShowcase } from "@/components/sections/interactive-showcase";
 import { ServicesGrid } from "@/components/sections/services-grid";
 import { WhyUs } from "@/components/sections/why-us";
 import { EngagementTabs } from "@/components/sections/engagement-tabs";
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <InteractiveShowcase />
       <ServicesGrid />
       <WhyUs />
       <EngagementTabs />
