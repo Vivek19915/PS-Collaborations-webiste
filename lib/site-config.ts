@@ -38,9 +38,9 @@ export const SITE = {
   phone: "+91 98851 90479",
   phoneHref: "+919885190479",
   address: {
-    line1: "Alt.F Green Towers, 116 & 118, 1st Floor",
+    line1: "Alt.F Green Towers",
     line2: "Opp. Hyderabad Public School, Mayur Marg, Begumpet",
-    street: "Alt.F Green Towers, 116 & 118, 1st Floor, Mayur Marg, Begumpet",
+    street: "Alt.F Green Towers, Mayur Marg, Begumpet",
     city: "Hyderabad",
     state: "Telangana",
     zip: "500016",
