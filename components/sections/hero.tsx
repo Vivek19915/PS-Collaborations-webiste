@@ -70,8 +70,8 @@ export function Hero() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.2} className="hidden justify-center lg:flex lg:justify-end">
-            <div className="relative w-full max-w-[220px] sm:max-w-xs lg:max-w-sm">
+          <Reveal delay={0.2} className="flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[180px] sm:max-w-xs lg:max-w-sm">
               <div
                 aria-hidden
                 className="absolute inset-x-8 bottom-3 h-10 rounded-full bg-black/30 blur-2xl"
