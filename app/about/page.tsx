@@ -6,6 +6,7 @@ import { METHODOLOGY, CORE_VALUES } from "@/lib/site-config";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { Team } from "@/components/sections/team";
 import { Stats } from "@/components/sections/stats";
+import { VisionMission } from "@/components/sections/vision-mission";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -44,15 +45,13 @@ export default function AboutPage() {
                 Who We Are
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                PS Collaborations is a growing IT solutions and services
-                company that provides enterprise customers with innovative,
-                value-added solutions in Application Services, Integration
-                Services, Smart Data Visualization &amp; Analytics, and
-                Digital Solutions — helping businesses become high-performance
-                enterprises. We&apos;re built on the belief that exceptional
-                solutions come from experience, skill, and an investment in
-                developing and retaining a well-trained, motivated team of
-                software professionals.
+                PS Collaborations is a knowledge-based IT services and HR
+                consulting company located in Hyderabad, offering a wide
+                array of services and solutions. We&apos;re committed to
+                quality service for our clients and to delivering the best
+                solutions in the industry — our knowledge base is an asset to
+                understanding your requirements based on industry
+                specifications.
               </p>
             </div>
           </Reveal>
@@ -71,6 +70,8 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
+
+      <VisionMission />
 
       <Stats />
 

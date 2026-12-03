@@ -1738,6 +1738,17 @@ export const NAV_MENU: NavMenuItem[] = [
   },
 ];
 
+export const VISION_MISSION = [
+  "To always be the most preferred vendor for our esteemed clients.",
+  "To conduct our business with the highest levels of integrity and professionalism.",
+  "To deliver innovative and reliable IT services and HR consulting solutions.",
+  "To build long-term relationships with clients through trust and transparency.",
+  "To provide quality-driven services that meet client expectations.",
+  "To connect the right talent with the right opportunities.",
+  "To continuously improve our services through learning and innovation.",
+  "To create a professional environment that encourages teamwork, growth, and collaboration.",
+];
+
 export const METHODOLOGY = [
   {
     step: "01",
