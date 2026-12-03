@@ -1,8 +1,7 @@
-import type { NextConfig } from "next";
 import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   turbopack: {
     rules: {
       "*.css": {
