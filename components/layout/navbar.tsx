@@ -195,9 +195,9 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full left-0 pt-3"
+                      className="absolute top-full right-0 pt-3"
                     >
-                      <div className="grid w-[min(90vw,560px)] grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-brand-navy p-3 shadow-2xl sm:grid-cols-3">
+                      <div className="grid w-[min(90vw,420px)] grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-brand-navy p-3 shadow-2xl">
                         {item.items.map((sub) => {
                           const Icon = CAREER_MENU_ICONS[sub.label] ?? Layers;
                           return (
