@@ -93,6 +93,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onMouseEnter={() => setOpenMenu(null)}
                   className={cn(
                     "rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
                     active
@@ -242,7 +243,7 @@ export function Navbar() {
             <SheetHeader>
               <SheetTitle>Menu</SheetTitle>
             </SheetHeader>
-            <div className="flex flex-col gap-1 px-4">
+            <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-4">
               {NAV_MENU.map((item) => {
                 if (item.type === "link") {
                   return (

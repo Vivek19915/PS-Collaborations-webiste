@@ -483,11 +483,6 @@ export const TEAM: TeamMember[] = [
     photo: "/images/team/hrbp.png",
   },
   {
-    name: "Devyani Roy",
-    title: "Customer Relationship Manager (CRM)",
-    photo: "/images/team/devyani-roy.png",
-  },
-  {
     name: "Tejaswini",
     title: "Talent Acquisition Executive",
     photo: "/images/team/tejaswini.png",
