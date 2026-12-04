@@ -26,6 +26,7 @@ import {
   XIcon,
   LinkedinIcon,
   YoutubeIcon,
+  WhatsappIcon,
 } from "@/components/social-icons";
 
 export const SITE = {
@@ -88,6 +89,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "YouTube",
     href: "https://www.youtube.com/@pscollaborations",
     icon: YoutubeIcon,
+  },
+  {
+    label: "WhatsApp Channel",
+    href: "https://whatsapp.com/channel/0029VaWw7D4GE56tRtiHdE0t",
+    icon: WhatsappIcon,
   },
 ];
 

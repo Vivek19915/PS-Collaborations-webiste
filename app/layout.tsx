@@ -4,6 +4,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { WhatsappFloat } from "@/components/layout/whatsapp-float";
 import { SITE } from "@/lib/site-config";
 import "./globals.css";
 
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsappFloat />
         <Toaster position="top-center" richColors />
         {/*
           Placeholder for an external chat / FAQ widget script.
