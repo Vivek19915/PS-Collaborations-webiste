@@ -76,7 +76,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: "X (Twitter)",
-    href: "https://x.com/pscollaboration",
+    href: "https://x.com/PSCollabor84836",
     icon: XIcon,
   },
   {
