@@ -2,13 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Briefcase, MapPin, Clock, Wallet, ArrowRight } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Briefcase, MapPin, Clock, Wallet, ArrowRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ApplyDrawer } from "@/components/apply-drawer";
-import { CAREER_ROLES, CAREER_CATEGORIES, type CareerRole } from "@/lib/site-config";
+import { PostJobDialog } from "@/components/post-job-dialog";
+import { CAREER_CATEGORIES, type CareerRole } from "@/lib/site-config";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 
 function JobCard({ role, onApply }: { role: CareerRole; onApply: (role: CareerRole) => void }) {
@@ -71,24 +72,50 @@ function JobCard({ role, onApply }: { role: CareerRole; onApply: (role: CareerRo
   );
 }
 
-export function CareersClient() {
+export function CareersClient({ roles: allRoles }: { roles: CareerRole[] }) {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
+  // Built-in categories first, then any custom ones used by posted jobs.
+  const categories = React.useMemo(() => {
+    const extra = [...new Set(allRoles.map((r) => r.category))].filter(
+      (c) => !(CAREER_CATEGORIES as readonly string[]).includes(c)
+    );
+    return [...CAREER_CATEGORIES, ...extra];
+  }, [allRoles]);
+  const postCategories = React.useMemo(() => categories.filter((c) => c !== "All"), [categories]);
   const categoryParam = searchParams.get("category");
-  const initialCategory = CAREER_CATEGORIES.includes(
-    categoryParam as (typeof CAREER_CATEGORIES)[number]
-  )
-    ? (categoryParam as (typeof CAREER_CATEGORIES)[number])
-    : "All";
+  const initialCategory = categoryParam && categories.includes(categoryParam) ? categoryParam : "All";
   const [category, setCategory] = React.useState<string>(initialCategory);
   const [selectedRole, setSelectedRole] = React.useState<CareerRole | null>(null);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
-  const latestRoles = React.useMemo(() => CAREER_ROLES.filter((role) => role.isNew), []);
+  const postParam = searchParams.get("post") === "1";
+  const [postOpen, setPostOpen] = React.useState(postParam);
+  // Navbar link (?post=1) opens the dialog even when already on /careers.
+  const [seenPostParam, setSeenPostParam] = React.useState(postParam);
+  if (postParam !== seenPostParam) {
+    setSeenPostParam(postParam);
+    if (postParam) setPostOpen(true);
+  }
+
+  const latestRoles = React.useMemo(() => allRoles.filter((role) => role.isNew), [allRoles]);
 
   const filteredRoles = React.useMemo(() => {
-    if (category === "All") return CAREER_ROLES;
-    return CAREER_ROLES.filter((role) => role.category === category);
-  }, [category]);
+    if (category === "All") return allRoles;
+    return allRoles.filter((role) => role.category === category);
+  }, [category, allRoles]);
+
+  // Drop ?post=1 once the dialog closes, so Back (or a refresh) doesn't reopen it.
+  function handlePostOpenChange(next: boolean) {
+    setPostOpen(next);
+    if (!next && searchParams.get("post")) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete("post");
+      const query = params.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    }
+  }
 
   function handleApply(role: CareerRole) {
     setSelectedRole(role);
@@ -118,10 +145,20 @@ export function CareersClient() {
         </div>
       )}
 
+      <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <h2 className="font-heading text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
+          Our Jobs
+        </h2>
+        <Button onClick={() => setPostOpen(true)} className="bg-brand-indigo text-black hover:bg-brand-indigo-hover">
+          <Plus className="size-4" />
+          Post a Job
+        </Button>
+      </div>
+
       <div className="flex justify-start overflow-x-auto px-4 pb-1 sm:justify-center">
         <Tabs value={category} onValueChange={setCategory}>
           <TabsList className="h-auto! w-max gap-1 bg-muted p-1.5">
-            {CAREER_CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <TabsTrigger
                 key={cat}
                 value={cat}
@@ -153,6 +190,13 @@ export function CareersClient() {
       </RevealGroup>
 
       <ApplyDrawer role={selectedRole} open={drawerOpen} onOpenChange={setDrawerOpen} />
+
+      <PostJobDialog
+        open={postOpen}
+        onOpenChange={handlePostOpenChange}
+        categories={postCategories}
+        onSaved={() => router.refresh()}
+      />
     </>
   );
 }

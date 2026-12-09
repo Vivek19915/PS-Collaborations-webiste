@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { CareersClient } from "./careers-client";
 import { Reveal } from "@/components/motion/reveal";
 import { Stats } from "@/components/sections/stats";
+import { getAllRoles } from "@/lib/jobs-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -11,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
 };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const roles = await getAllRoles();
   return (
     <>
       <section className="bg-background pt-16 pb-10 sm:pt-20">
@@ -38,7 +42,7 @@ export default function CareersPage() {
       <section className="bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Suspense fallback={null}>
-            <CareersClient />
+            <CareersClient roles={roles} />
           </Suspense>
         </div>
       </section>

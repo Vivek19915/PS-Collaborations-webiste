@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
-import { SITE, SERVICE_PILLARS, CAREER_ROLES } from "@/lib/site-config";
+import { SITE, SERVICE_PILLARS } from "@/lib/site-config";
+import { getAllRoles } from "@/lib/jobs-store";
 import { ALL_POSTS, TOTAL_PAGES } from "@/lib/blog";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const roles = await getAllRoles();
   const routes = ["", "/services", "/careers", "/about", "/contact", "/blog"];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
@@ -21,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const jobEntries: MetadataRoute.Sitemap = CAREER_ROLES.map((role) => ({
+  const jobEntries: MetadataRoute.Sitemap = roles.map((role) => ({
     url: `${SITE.url}/careers/${role.id}`,
     lastModified: new Date(),
     changeFrequency: "weekly",

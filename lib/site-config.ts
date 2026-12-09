@@ -616,7 +616,8 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
 export type CareerRole = {
   id: string;
   title: string;
-  category: "Sales" | "Operations" | "Voice/Support" | "Leadership" | "Technology";
+  /** One of CAREER_CATEGORIES, or a custom category added when posting a job. */
+  category: string;
   location: string;
   type: string;
   experience: string;
@@ -627,6 +628,16 @@ export type CareerRole = {
   requirements: string[];
   /** Flags a just-added opening for the "Latest Openings" section on the careers page. */
   isNew?: boolean;
+
+  // Set by the Post a Job form (absent on the jobs written in this file).
+  jobTypes?: string[];
+  typeNote?: string;
+  hiringTimeline?: string;
+  openings?: number;
+  pay?: { mode: string; min: string; max: string; rate: string; text: string };
+  benefits?: string[];
+  contactEmail?: string;
+  contactPhone?: string;
 };
 
 const UNSORTED_CAREER_ROLES: CareerRole[] = [

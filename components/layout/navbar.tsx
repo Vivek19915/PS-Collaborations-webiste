@@ -9,6 +9,7 @@ import {
   ArrowRight,
   ChevronDown,
   Menu,
+  Plus,
   TrendingUp,
   Settings,
   Headphones,
@@ -225,7 +226,13 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <Button asChild size="lg" variant="outline">
+            <Link href="/careers?post=1">
+              <Plus className="size-4" />
+              Post a Job
+            </Link>
+          </Button>
           <Button
             asChild
             size="lg"
@@ -294,7 +301,15 @@ export function Navbar() {
                 );
               })}
             </div>
-            <div className="mt-auto px-4 pb-4">
+            <div className="mt-auto space-y-2 px-4 pb-4">
+              <SheetClose asChild>
+                <Button asChild size="lg" variant="outline" className="w-full">
+                  <Link href="/careers?post=1">
+                    <Plus className="size-4" />
+                    Post a Job
+                  </Link>
+                </Button>
+              </SheetClose>
               <SheetClose asChild>
                 <Button
                   asChild
