@@ -16,6 +16,9 @@ import {
   Award,
   Code2,
   Layers,
+  UsersRound,
+  KeyRound,
+  LogOut,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,6 +37,8 @@ import {
 } from "@/components/ui/sheet";
 import { NAV_MENU, SERVICE_PILLARS } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/components/auth/auth-provider";
+import { AccountMenu } from "@/components/auth/account-menu";
 
 const CAREER_MENU_ICONS: Record<string, LucideIcon> = {
   Sales: TrendingUp,
@@ -49,6 +54,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const [openMenu, setOpenMenu] = React.useState<string | null>(null);
+  const { user, signOut, openChangePassword } = useAuth();
+  const isAdmin = user?.role === "admin";
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -243,6 +250,7 @@ export function Navbar() {
               <ArrowRight className="size-4" />
             </Link>
           </Button>
+          <AccountMenu />
         </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
@@ -302,6 +310,49 @@ export function Navbar() {
               })}
             </div>
             <div className="mt-auto space-y-2 px-4 pb-4">
+              {user && (
+                <div className="mb-2 rounded-xl border border-border p-3">
+                  <p className="text-[11px] font-medium text-slate-500">Signed in as</p>
+                  <p className="truncate text-sm font-semibold text-brand-navy">{user.email}</p>
+                  <div className="mt-2 flex flex-col gap-0.5">
+                    {isAdmin && (
+                      <SheetClose asChild>
+                        <Link
+                          href="/admin/users"
+                          className="flex items-center gap-2.5 rounded-md px-2 py-2 text-sm text-slate-700 hover:bg-muted"
+                        >
+                          <UsersRound className="size-4 text-slate-500" />
+                          Manage users
+                        </Link>
+                      </SheetClose>
+                    )}
+                    {!user.permanent && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          openChangePassword();
+                        }}
+                        className="flex items-center gap-2.5 rounded-md px-2 py-2 text-left text-sm text-slate-700 hover:bg-muted"
+                      >
+                        <KeyRound className="size-4 text-slate-500" />
+                        Change password
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        signOut();
+                      }}
+                      className="flex items-center gap-2.5 rounded-md px-2 py-2 text-left text-sm text-slate-700 hover:bg-muted"
+                    >
+                      <LogOut className="size-4 text-slate-500" />
+                      Sign out
+                    </button>
+                  </div>
+                </div>
+              )}
               <SheetClose asChild>
                 <Button asChild size="lg" variant="outline" className="w-full">
                   <Link href="/careers?post=1">

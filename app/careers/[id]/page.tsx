@@ -5,6 +5,7 @@ import { Briefcase, MapPin, Clock, Wallet, Check, Users, Zap, Mail, Phone, Messa
 import { Reveal } from "@/components/motion/reveal";
 import { JobApplyButton } from "@/components/job-apply-button";
 import { JobOwnerActions } from "@/components/job-owner-actions";
+import { getSession } from "@/lib/auth";
 import { getJob } from "@/lib/jobs-store";
 import { SITE } from "@/lib/site-config";
 
@@ -37,6 +38,8 @@ export default async function JobDetailPage({
   const { id } = await params;
   const role = await findRole(id);
   if (!role) notFound();
+  // Edit/Delete are only offered to signed-in job posters (the API enforces this too).
+  const session = await getSession();
   const urgent = role.hiringTimeline === "1 to 3 days" || role.hiringTimeline === "3 to 7 days";
   // Jobs without their own contact details fall back to the company's.
   const contactEmail = role.contactEmail || SITE.email;
@@ -113,7 +116,7 @@ export default async function JobDetailPage({
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <JobApplyButton role={role} />
-              <JobOwnerActions role={role} />
+              {session ? <JobOwnerActions role={role} /> : null}
             </div>
           </Reveal>
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { jobFormSchema } from "@/lib/validations/job";
 import { deleteJob, updateJob } from "@/lib/jobs-store";
+import { requireSession } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,6 +11,8 @@ function failure() {
 }
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const auth = await requireSession();
+  if (auth.response) return auth.response;
   const { id } = await params;
 
   let body: unknown;
@@ -34,6 +37,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 }
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const auth = await requireSession();
+  if (auth.response) return auth.response;
   const { id } = await params;
   try {
     const result = await deleteJob(id);

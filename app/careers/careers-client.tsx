@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ApplyDrawer } from "@/components/apply-drawer";
 import { PostJobDialog } from "@/components/post-job-dialog";
+import { useAuth } from "@/components/auth/auth-provider";
 import { CAREER_CATEGORIES, type CareerRole } from "@/lib/site-config";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 
@@ -90,14 +91,29 @@ export function CareersClient({ roles: allRoles }: { roles: CareerRole[] }) {
   const [selectedRole, setSelectedRole] = React.useState<CareerRole | null>(null);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
+  const { requireLogin } = useAuth();
+  const [postOpen, setPostOpen] = React.useState(false);
+  const openPostDialog = React.useCallback(
+    () => requireLogin(() => setPostOpen(true), "Sign in to post a job. Only signed-in team members can post openings."),
+    [requireLogin]
+  );
+
+  // Navbar link (?post=1) asks to post a job, even when already on /careers.
+  // Consume the param right away so Back / refresh / a cancelled login don't re-trigger it.
   const postParam = searchParams.get("post") === "1";
-  const [postOpen, setPostOpen] = React.useState(postParam);
-  // Navbar link (?post=1) opens the dialog even when already on /careers.
-  const [seenPostParam, setSeenPostParam] = React.useState(postParam);
-  if (postParam !== seenPostParam) {
-    setSeenPostParam(postParam);
-    if (postParam) setPostOpen(true);
-  }
+  const openPostDialogRef = React.useRef(openPostDialog);
+  React.useEffect(() => {
+    openPostDialogRef.current = openPostDialog;
+  }, [openPostDialog]);
+  React.useEffect(() => {
+    if (!postParam) return;
+    openPostDialogRef.current();
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("post");
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [postParam]);
 
   const latestRoles = React.useMemo(() => allRoles.filter((role) => role.isNew), [allRoles]);
 
@@ -106,16 +122,6 @@ export function CareersClient({ roles: allRoles }: { roles: CareerRole[] }) {
     return allRoles.filter((role) => role.category === category);
   }, [category, allRoles]);
 
-  // Drop ?post=1 once the dialog closes, so Back (or a refresh) doesn't reopen it.
-  function handlePostOpenChange(next: boolean) {
-    setPostOpen(next);
-    if (!next && searchParams.get("post")) {
-      const params = new URLSearchParams(searchParams.toString());
-      params.delete("post");
-      const query = params.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-    }
-  }
 
   function handleApply(role: CareerRole) {
     setSelectedRole(role);
@@ -149,7 +155,7 @@ export function CareersClient({ roles: allRoles }: { roles: CareerRole[] }) {
         <h2 className="font-heading text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
           Our Jobs
         </h2>
-        <Button onClick={() => setPostOpen(true)} className="bg-brand-indigo text-black hover:bg-brand-indigo-hover">
+        <Button onClick={openPostDialog} className="bg-brand-indigo text-black hover:bg-brand-indigo-hover">
           <Plus className="size-4" />
           Post a Job
         </Button>
@@ -193,7 +199,7 @@ export function CareersClient({ roles: allRoles }: { roles: CareerRole[] }) {
 
       <PostJobDialog
         open={postOpen}
-        onOpenChange={handlePostOpenChange}
+        onOpenChange={setPostOpen}
         categories={postCategories}
         onSaved={() => router.refresh()}
       />

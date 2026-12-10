@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { CareerRole } from "@/lib/site-config";
 import { parseJobPost } from "@/lib/parse-job-post";
+import { useAuth } from "@/components/auth/auth-provider";
 import {
   BENEFITS,
   HIRING_TIMELINES,
@@ -200,6 +201,7 @@ export function PostJobDialog({
   onSaved: (job: CareerRole) => void;
 }) {
   const editing = !!job;
+  const { reauthenticate } = useAuth();
   const [serverError, setServerError] = React.useState<string | null>(null);
   const [customCategory, setCustomCategory] = React.useState(false);
   const [pasteOpen, setPasteOpen] = React.useState(false);
@@ -274,6 +276,15 @@ export function PostJobDialog({
         body: JSON.stringify(values),
       });
       const data = await res.json().catch(() => null);
+      if (res.status === 401) {
+        // Session expired or was revoked: sign in again, then resubmit the same form.
+        setServerError("Your session has expired. Please sign in again.");
+        reauthenticate(
+          () => (document.getElementById("post-job-form") as HTMLFormElement | null)?.requestSubmit(),
+          "Your session has expired. Sign in again to save this job — your details are kept."
+        );
+        return;
+      }
       if (!res.ok) throw new Error(data?.error ?? "Something went wrong. Please try again.");
 
       onSaved(data.job);

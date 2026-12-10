@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { jobFormSchema } from "@/lib/validations/job";
 import { createJob, listJobs } from "@/lib/jobs-store";
+import { requireSession } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +16,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireSession();
+  if (auth.response) return auth.response;
+
   let body: unknown;
   try {
     body = await request.json();
