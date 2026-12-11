@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, PhoneCall } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TRUST_METRICS } from "@/lib/site-config";
 import { Reveal } from "@/components/motion/reveal";
+import { HeroMascot } from "@/components/sections/hero-mascot";
 
 export function Hero() {
   return (
@@ -71,20 +71,7 @@ export function Hero() {
           </div>
 
           <Reveal delay={0.2} className="flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[180px] sm:max-w-xs lg:max-w-sm">
-              <div
-                aria-hidden
-                className="absolute inset-x-8 bottom-3 h-10 rounded-full bg-black/30 blur-2xl"
-              />
-              <Image
-                src="/images/brand/mascot.png"
-                alt="PS Collaborations mascot"
-                width={710}
-                height={1192}
-                priority
-                className="relative h-auto w-full drop-shadow-[0_30px_30px_rgba(10,10,10,0.35)]"
-              />
-            </div>
+            <HeroMascot />
           </Reveal>
         </div>
 
