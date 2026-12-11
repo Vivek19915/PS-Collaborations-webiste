@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import {
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -27,6 +28,13 @@ const FACE_SHIFT = { x: 9, y: 6 };
 /* How far a pupil can travel from the centre of its eye, in artwork pixels. */
 const PUPIL_TRAVEL = { x: 14, y: 11 };
 
+/* Blink timing: seconds between blinks, and how long the lid takes to close and open. */
+const BLINK_GAP = { min: 2.5, max: 6 };
+const BLINK_CLOSE = 0.07;
+const BLINK_OPEN = 0.13;
+const DOUBLE_BLINK_CHANCE = 0.2;
+const LASH_GOLD = "#fdd96f";
+
 type Eye = {
   /* Outline of the eye's gold iris; pupils are clipped to it. */
   clip: string;
@@ -35,6 +43,9 @@ type Eye = {
   /* The pupil as drawn in the artwork (its resting pose). */
   pupil: { cx: number; cy: number; rx: number; ry: number; rotate: number };
   glint: { cx: number; cy: number; r: number };
+  /* Bounding box of the eye, and the visor colour behind it (top → bottom). */
+  box: { x0: number; x1: number; y0: number; y1: number };
+  lid: { top: string; bottom: string };
 };
 
 const EYES: Eye[] = [
@@ -43,12 +54,16 @@ const EYES: Eye[] = [
     centre: { x: 215.5, y: 327 },
     pupil: { cx: 225.6, cy: 330.8, rx: 26.7, ry: 38.8, rotate: -6.7 },
     glint: { cx: 232.4, cy: 311.5, r: 9.8 },
+    box: { x0: 176, x1: 255, y0: 276, y1: 378 },
+    lid: { top: "#060607", bottom: "#020201" },
   },
   {
     clip: "364,296 364,274 365,269 366,265 367,262 372,252 374,249 383,240 391,236 394,235 401,234 404,234 410,235 416,237 422,240 425,242 434,251 437,255 439,258 444,268 447,277 448,282 449,289 449,303 448,309 447,313 445,317 441,321 431,326 401,335 387,335 384,334 382,333 379,331 375,327 373,324 370,318 368,313 367,310 365,302",
     centre: { x: 406.5, y: 284.5 },
     pupil: { cx: 406.3, cy: 294.6, rx: 29.5, ry: 40.2, rotate: -10.5 },
     glint: { cx: 409.8, cy: 273.5, r: 11 },
+    box: { x0: 364, x1: 449, y0: 234, y1: 335 },
+    lid: { top: "#2d2d2f", bottom: "#060708" },
   },
 ];
 
@@ -67,6 +82,9 @@ export function HeroMascot() {
   const x = useSpring(px, SPRING);
   const y = useSpring(py, SPRING);
   const engaged = useSpring(pe, SPRING);
+
+  /* Eyelids: 0 open, 1 closed. */
+  const lid = useMotionValue(0);
 
   const faceX = useTransform(x, (v) => `${((v * FACE_SHIFT.x) / CANVAS.w) * 100}%`);
   const faceY = useTransform(y, (v) => `${((v * FACE_SHIFT.y) / CANVAS.h) * 100}%`);
@@ -111,6 +129,42 @@ export function HeroMascot() {
     };
   }, [reduceMotion, px, py, pe]);
 
+  React.useEffect(() => {
+    if (reduceMotion) {
+      lid.set(0);
+      return;
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let cancelled = false;
+
+    const blinkOnce = async () => {
+      await animate(lid, 1, { duration: BLINK_CLOSE, ease: "easeIn" });
+      if (cancelled) return;
+      await animate(lid, 0, { duration: BLINK_OPEN, ease: "easeOut" });
+    };
+
+    const schedule = () => {
+      const gap = BLINK_GAP.min + Math.random() * (BLINK_GAP.max - BLINK_GAP.min);
+      timer = setTimeout(async () => {
+        await blinkOnce();
+        if (!cancelled && Math.random() < DOUBLE_BLINK_CHANCE) {
+          await new Promise((resolve) => setTimeout(resolve, 90));
+          if (!cancelled) await blinkOnce();
+        }
+        if (!cancelled) schedule();
+      }, gap * 1000);
+    };
+
+    schedule();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      lid.stop();
+      lid.set(0);
+    };
+  }, [reduceMotion, lid]);
+
   return (
     <div
       ref={containerRef}
@@ -154,8 +208,31 @@ export function HeroMascot() {
               <stop offset="100%" stopColor="#000" />
             </radialGradient>
             {EYES.map((eye, i) => (
+              <linearGradient
+                key={`lid-${i}`}
+                id={`${uid}-lid-${i}`}
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                x2="0"
+                y1={eye.box.y0}
+                y2={eye.box.y1}
+              >
+                <stop offset="0%" stopColor={eye.lid.top} />
+                <stop offset="100%" stopColor={eye.lid.bottom} />
+              </linearGradient>
+            ))}
+            {EYES.map((eye, i) => (
               <clipPath key={i} id={`${uid}-eye-${i}`}>
                 <polygon points={eye.clip} />
+              </clipPath>
+            ))}
+            {EYES.map((eye, i) => (
+              // Lids cover a little more than the iris, hiding its soft gold edge.
+              <clipPath key={`lidclip-${i}`} id={`${uid}-lidclip-${i}`}>
+                <polygon
+                  points={eye.clip}
+                  transform={`translate(${eye.centre.x} ${eye.centre.y}) scale(1.07) translate(${-eye.centre.x} ${-eye.centre.y})`}
+                />
               </clipPath>
             ))}
           </defs>
@@ -168,6 +245,11 @@ export function HeroMascot() {
                 engaged={engaged}
                 fill={`url(#${uid}-pupil)`}
               />
+            </g>
+          ))}
+          {EYES.map((eye, i) => (
+            <g key={`lid-${i}`} clipPath={`url(#${uid}-lidclip-${i})`}>
+              <Lid eye={eye} lid={lid} fill={`url(#${uid}-lid-${i})`} />
             </g>
           ))}
         </svg>
@@ -213,5 +295,63 @@ function Pupil({
       />
       <circle cx={eye.glint.cx} cy={eye.glint.cy} r={eye.glint.r} fill="#fff" />
     </motion.g>
+  );
+}
+
+/* Shape of a closed eye: the lids meet along a curve whose lowest point sits
+   this far down the eye, dipping by this share of the eye's height. */
+const LID_MEET = 0.66;
+const LID_CURVE = 0.16;
+
+/*
+ * Both lids are drawn in their closed position and pushed out of the eye
+ * (above for the upper lid, below for the lower) while open. They meet along
+ * a gold curve, which is what a closed eye looks like.
+ */
+function Lid({
+  eye,
+  lid,
+  fill,
+}: {
+  eye: Eye;
+  lid: MotionValue<number>;
+  fill: string;
+}) {
+  const { x0, x1, y0, y1 } = eye.box;
+  const height = y1 - y0;
+  const dip = height * LID_CURVE;
+  const left = x0 - 14;
+  const right = x1 + 14;
+  const cx = (x0 + x1) / 2;
+  // The meeting curve: its ends at sideY, its lowest point at y0 + LID_MEET * height.
+  const sideY = y0 + LID_MEET * height - dip;
+  const curve = `${left} ${sideY} Q ${cx} ${sideY + 2 * dip} ${right} ${sideY}`;
+
+  const upperOpen = -(y0 + LID_MEET * height - y0 + 6); // lowest point clears the eye's top
+  const lowerOpen = y1 + 6 - sideY; // highest point clears the eye's bottom
+  const upperY = useTransform(lid, (v) => (1 - v) * upperOpen);
+  const lowerY = useTransform(lid, (v) => (1 - v) * lowerOpen);
+
+  return (
+    <>
+      <motion.path
+        d={`M ${left} ${y1 + 20} V ${sideY} Q ${cx} ${sideY + 2 * dip} ${right} ${sideY} V ${y1 + 20} Z`}
+        fill={fill}
+        style={{ y: lowerY }}
+      />
+      <motion.g style={{ y: upperY }}>
+        <path
+          d={`M ${left} ${y0 - 20} H ${right} V ${sideY} Q ${cx} ${sideY + 2 * dip} ${left} ${sideY} Z`}
+          fill={fill}
+        />
+        <path
+          d={`M ${curve}`}
+          fill="none"
+          stroke={LASH_GOLD}
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+      </motion.g>
+    </>
   );
 }
