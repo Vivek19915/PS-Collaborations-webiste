@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { DATA_DIR } from "@/lib/data-dir";
 import { CAREER_ROLES, type CareerRole } from "@/lib/site-config";
 import type { JobFormValues } from "@/lib/validations/job";
 import { composeSalary, composeType, splitLines } from "@/lib/validations/job";
@@ -9,7 +10,6 @@ import { composeSalary, composeType, splitLines } from "@/lib/validations/job";
 type StoredJob = CareerRole & { postedAt: string };
 
 const MAX_JOBS = 200;
-const DATA_DIR = process.env.JOBS_DATA_DIR || path.join(process.cwd(), "data");
 const FILE = path.join(DATA_DIR, "posted-jobs.json");
 const OVERRIDES_FILE = path.join(DATA_DIR, "job-overrides.json");
 
