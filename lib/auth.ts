@@ -11,7 +11,7 @@ import { findUser, type Role } from "@/lib/users-store";
  *  - ADMIN_ACCOUNTS (env): permanent admins, "email:password" pairs, comma-separated.
  *    They can't be edited or removed from the website — the emergency key.
  *    Generate a hashed password with `npm run hash-password -- 'your-password'`.
- *  - data/users.json: everyone added from /admin/users (admins or posters).
+ *  - users.json in DATA_DIR (lib/data-dir.ts): everyone added from /admin/users.
  *
  * AUTH_SECRET (env) signs the session cookie so it can't be forged or edited.
  */

@@ -2,10 +2,11 @@ import "server-only";
 import { randomBytes, scryptSync } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { DATA_DIR } from "@/lib/data-dir";
 
 /**
  * Users who can sign in, managed from /admin/users.
- * Stored as JSON next to the jobs data (JOBS_DATA_DIR, default ./data).
+ * Stored as JSON next to the jobs data, in DATA_DIR (see lib/data-dir.ts).
  * Passwords are only ever stored as salted scrypt hashes.
  */
 
@@ -22,7 +23,6 @@ export type StoredUser = {
 };
 
 const MAX_USERS = 500;
-const DATA_DIR = process.env.JOBS_DATA_DIR || path.join(process.cwd(), "data");
 const FILE = path.join(DATA_DIR, "users.json");
 
 export function hashPassword(password: string): string {
