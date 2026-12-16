@@ -24,7 +24,6 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -87,20 +86,28 @@ function useElementSize(ref: RefObject<HTMLElement | null>): Size {
   return size;
 }
 
-/** Registers a card with the store so the renderer can read it each frame. */
+/**
+ * Registers a card with the store so the renderer can read it each frame.
+ *
+ * The handle is a ref: the card writes `element`, `present` and `hovered` into
+ * it in place (from effects, ref callbacks and event handlers), and the
+ * renderer reads them on its own clock. Its id, layer and motion values are
+ * fixed for the component's life: cards and panels are keyed by id, and
+ * Motion's values are stable.
+ */
 function useCardHandle(store: LayoutStore, id: string, layer: CardHandle['layer'], values: {
   x: MotionValue<number>;
   y: MotionValue<number>;
   scale: MotionValue<number>;
   rotate: MotionValue<number>;
-}) {
-  const { x, y, scale, rotate } = values;
-  const handle = useMemo<CardHandle>(
-    () => ({ id, layer, element: null, x, y, scale, rotate, present: true, hovered: false }),
-    [id, layer, x, y, scale, rotate],
-  );
-  useLayoutEffect(() => store.register(handle), [store, handle]);
-  return handle;
+}): RefObject<CardHandle> {
+  const handleRef = useRef<CardHandle | null>(null);
+  if (handleRef.current === null) {
+    const { x, y, scale, rotate } = values;
+    handleRef.current = { id, layer, element: null, x, y, scale, rotate, present: true, hovered: false };
+  }
+  useLayoutEffect(() => store.register(handleRef.current!), [store]);
+  return handleRef as RefObject<CardHandle>;
 }
 
 interface CardProps {
@@ -115,7 +122,7 @@ interface CardProps {
   /** Dragged or flying back from the panel: drawn above the other cards. */
   readonly raised: boolean;
   readonly spring: Spring;
-  readonly returnFocus: RefObject<string | null>;
+  readonly returnFocusRef: RefObject<string | null>;
   readonly onOpen: (id: string) => void;
   readonly onDragChange: (id: string, active: boolean) => void;
   readonly onMoved: (id: string) => void;
@@ -132,7 +139,7 @@ function Card({
   muted,
   raised,
   spring,
-  returnFocus,
+  returnFocusRef,
   onOpen,
   onDragChange,
   onMoved,
@@ -145,12 +152,12 @@ function Card({
   // Flicks tilt the card a little, like a tray of liquid swinging on release.
   const tilt = useTransform(useVelocity(x), [-1800, 1800], [-8, 8], { clamp: true });
   const rotate = useSpring(tilt, { stiffness: 320, damping: 24 });
-  const handle = useCardHandle(store, card.id, 'grid', { x, y, scale, rotate });
+  const handleRef = useCardHandle(store, card.id, 'grid', { x, y, scale, rotate });
   const dragged = useRef(false);
   const holding = useRef(false);
   // Pointer position relative to the card centre when the drag began.
   const grab = useRef({ x: 0, y: 0, index: -1 });
-  const entered = useRef(enterDelay < 0);
+  const [entered, setEntered] = useState(enterDelay < 0);
   // Text sinks into the liquid while the card flies, so crossing cards do not
   // stack their copy. It resurfaces once most of the distance is covered.
   const [flying, setFlying] = useState(false);
@@ -158,8 +165,8 @@ function Card({
   const button = useRef<HTMLButtonElement | null>(null);
 
   useLayoutEffect(() => {
-    handle.present = isPresent;
-  }, [handle, isPresent]);
+    handleRef.current.present = isPresent;
+  }, [handleRef, isPresent]);
 
   useEffect(() => () => clearTimeout(landing.current), []);
   useEffect(() => () => onDragChange(card.id, false), [card.id, onDragChange]);
@@ -173,18 +180,18 @@ function Card({
   };
 
   useEffect(() => {
-    if (returnFocus.current !== card.id) return;
-    returnFocus.current = null;
+    if (returnFocusRef.current !== card.id) return;
+    returnFocusRef.current = null;
     button.current?.focus({ preventScroll: true });
-  }, [card.id, returnFocus]);
+  }, [card.id, returnFocusRef]);
 
   const setRef = useCallback(
     (node: HTMLButtonElement | null) => {
-      handle.element = node;
+      handleRef.current.element = node;
       button.current = node;
       assignRef(ref, node);
     },
-    [handle, ref],
+    [handleRef, ref],
   );
 
   // Motion keeps a dragged element under the pointer while its layout slot
@@ -236,10 +243,10 @@ function Card({
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
       transition={{ layout: layoutSpring }}
       onHoverStart={() => {
-        handle.hovered = true;
+        handleRef.current.hovered = true;
       }}
       onHoverEnd={() => {
-        handle.hovered = false;
+        handleRef.current.hovered = false;
       }}
       onPointerDown={() => {
         dragged.current = false;
@@ -301,7 +308,7 @@ function Card({
       <motion.span
         layout="position"
         className="absolute inset-0 block"
-        initial={entered.current ? false : { opacity: 0, filter: 'blur(8px)' }}
+        initial={entered ? false : { opacity: 0, filter: 'blur(8px)' }}
         // Behind an open panel the copy goes out of focus: the glass above
         // refracts the liquid but cannot bend DOM text. In flight it all but
         // sinks, and while another card is dragged it steps back, so it never
@@ -312,9 +319,9 @@ function Card({
         }}
         // The copy's own layout correction must ride the card's spring, or it
         // lands early and leaves the liquid behind.
-        transition={{ ...(entered.current ? { duration: 0.22 } : { duration: 0.45, delay: enterDelay }), layout: layoutSpring }}
+        transition={{ ...(entered ? { duration: 0.22 } : { duration: 0.45, delay: enterDelay }), layout: layoutSpring }}
         onAnimationComplete={() => {
-          entered.current = true;
+          if (!entered) setEntered(true);
         }}
       >
         <span
@@ -375,13 +382,13 @@ function Panel({ card, store, bounds, spring, autoFocus, onClose }: PanelProps) 
   const y = useMotionValue(0);
   const scale = useMotionValue(1);
   const rotate = useMotionValue(0);
-  const handle = useCardHandle(store, card.id, 'panel', { x, y, scale, rotate });
+  const handleRef = useCardHandle(store, card.id, 'panel', { x, y, scale, rotate });
   const close = useRef<HTMLButtonElement | null>(null);
   const setRef = useCallback(
     (node: HTMLDivElement | null) => {
-      handle.element = node;
+      handleRef.current.element = node;
     },
-    [handle],
+    [handleRef],
   );
 
   useEffect(() => {
@@ -598,7 +605,7 @@ export function LiquidCards({ store }: { store: LayoutStore }) {
                       muted={dragging !== null && dragging !== id}
                       raised={state.returning === id || dragging === id}
                       spring={spring}
-                      returnFocus={returnFocus}
+                      returnFocusRef={returnFocus}
                       onOpen={onOpen}
                       onDragChange={onDragChange}
                       onMoved={onMoved}

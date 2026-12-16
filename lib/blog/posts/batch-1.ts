@@ -1,5 +1,5 @@
 import type { BlogPost } from "../types";
-import { p, h, l } from "../helpers";
+import { p, h } from "../helpers";
 
 export const BATCH_1: BlogPost[] = [
   {

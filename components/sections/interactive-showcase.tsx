@@ -94,41 +94,48 @@ function useTypewriter(
   words: string[],
   { typingSpeed = 38, deletingSpeed = 22, pauseMs = 1400 } = {}
 ) {
-  const [text, setText] = React.useState("");
-  const [wordIndex, setWordIndex] = React.useState(0);
-  const [deleting, setDeleting] = React.useState(false);
+  const [state, setState] = React.useState({
+    words,
+    text: "",
+    wordIndex: 0,
+    deleting: false,
+  });
 
-  React.useEffect(() => {
-    setText("");
-    setWordIndex(0);
-    setDeleting(false);
-  }, [words]);
+  // A new word list (another tab) starts typing from scratch. Resetting here,
+  // during render, avoids a frame of the old text and a cascading effect.
+  if (state.words !== words) {
+    setState({ words, text: "", wordIndex: 0, deleting: false });
+  }
 
+  // Each step of the typewriter is one timer; every state change happens in it.
   React.useEffect(() => {
+    const { text, wordIndex, deleting } = state;
     const currentWord = words[wordIndex % words.length];
-    let timeout: ReturnType<typeof setTimeout>;
+    let delay: number;
+    let next: Partial<typeof state>;
 
     if (!deleting && text.length < currentWord.length) {
-      timeout = setTimeout(
-        () => setText(currentWord.slice(0, text.length + 1)),
-        typingSpeed
-      );
-    } else if (!deleting && text.length === currentWord.length) {
-      timeout = setTimeout(() => setDeleting(true), pauseMs);
-    } else if (deleting && text.length > 0) {
-      timeout = setTimeout(
-        () => setText(currentWord.slice(0, text.length - 1)),
-        deletingSpeed
-      );
+      delay = typingSpeed;
+      next = { text: currentWord.slice(0, text.length + 1) };
+    } else if (!deleting) {
+      delay = pauseMs;
+      next = { deleting: true };
+    } else if (text.length > 0) {
+      delay = deletingSpeed;
+      next = { text: currentWord.slice(0, text.length - 1) };
     } else {
-      setDeleting(false);
-      setWordIndex((i) => (i + 1) % words.length);
+      delay = typingSpeed;
+      next = { deleting: false, wordIndex: (wordIndex + 1) % words.length };
     }
 
+    const timeout = setTimeout(
+      () => setState((current) => ({ ...current, ...next })),
+      delay
+    );
     return () => clearTimeout(timeout);
-  }, [text, deleting, wordIndex, words, typingSpeed, deletingSpeed, pauseMs]);
+  }, [state, words, typingSpeed, deletingSpeed, pauseMs]);
 
-  return text;
+  return state.text;
 }
 
 export function InteractiveShowcase() {
