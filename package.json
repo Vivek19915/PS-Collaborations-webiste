@@ -44,5 +44,10 @@
     "eslint-config-next": "16.5.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "overrides": {
+    "vgpu": {
+      "@modelcontextprotocol/server": "^2.4.0"
+    }
   }
 }
