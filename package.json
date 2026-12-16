@@ -48,6 +48,9 @@
   "overrides": {
     "vgpu": {
       "@modelcontextprotocol/server": "^2.4.0"
+    },
+    "resend": {
+      "postal-mime": "^4.2.1"
     }
   }
 }
