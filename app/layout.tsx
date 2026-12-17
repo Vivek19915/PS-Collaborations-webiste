@@ -8,7 +8,7 @@ import { WhatsappFloat } from "@/components/layout/whatsapp-float";
 import { SITE } from "@/lib/site-config";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { JsonLd } from "@/components/json-ld";
-import { siteJsonLd } from "@/lib/structured-data";
+import { businessJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const inter = Inter({
@@ -65,7 +65,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${plusJakarta.variable} h-full antialiased`}
     >
       <head>
-        <JsonLd data={siteJsonLd} />
+        <JsonLd data={businessJsonLd} />
+        <JsonLd data={websiteJsonLd} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <AuthProvider>
