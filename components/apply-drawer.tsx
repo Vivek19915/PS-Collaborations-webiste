@@ -50,6 +50,7 @@ export function ApplyDrawer({
       roleTitle: role?.title ?? "",
       resumeLink: "",
       coverNote: "",
+      website: "",
     },
   });
 
@@ -64,6 +65,7 @@ export function ApplyDrawer({
       roleTitle: role.title,
       resumeLink: "",
       coverNote: "",
+      website: "",
     });
     setStatus("idle");
     setServerError(null);
@@ -134,6 +136,17 @@ export function ApplyDrawer({
             >
               <input type="hidden" {...register("roleId")} />
               <input type="hidden" {...register("roleTitle")} />
+              {/* Honeypot field — hidden from real users, trips up basic bots */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="applicant-website">Website</label>
+                <input
+                  id="applicant-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register("website")}
+                />
+              </div>
 
               <div className="space-y-1.5">
                 <Label htmlFor="applicant-name">Full Name</Label>

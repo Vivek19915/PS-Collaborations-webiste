@@ -1,8 +1,8 @@
 import "server-only";
-import { randomBytes, scryptSync } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { DATA_DIR } from "@/lib/data-dir";
+import { hashPassword } from "@/lib/password-hash";
 
 /**
  * Users who can sign in, managed from /admin/users.
@@ -24,11 +24,6 @@ export type StoredUser = {
 
 const MAX_USERS = 500;
 const FILE = path.join(DATA_DIR, "users.json");
-
-export function hashPassword(password: string): string {
-  const salt = randomBytes(16).toString("hex");
-  return `scrypt$${salt}$${scryptSync(password, salt, 64).toString("hex")}`;
-}
 
 // Serialise read-modify-write cycles so concurrent requests can't clobber each other.
 let queue: Promise<unknown> = Promise.resolve();
@@ -73,7 +68,7 @@ export function createUser(input: {
     if (users.length >= MAX_USERS) return "limit";
     const user: StoredUser = {
       email: input.email,
-      passwordHash: hashPassword(input.password),
+      passwordHash: await hashPassword(input.password),
       role: input.role,
       sessionVersion: 1,
       createdAt: new Date().toISOString(),
@@ -90,7 +85,7 @@ export function setPassword(email: string, password: string): Promise<number | "
     const users = await readUsers();
     const user = users.find((u) => u.email === email);
     if (!user) return "not-found";
-    user.passwordHash = hashPassword(password);
+    user.passwordHash = await hashPassword(password);
     user.sessionVersion += 1;
     await writeUsers(users);
     return user.sessionVersion;

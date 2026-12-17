@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { readJsonBody } from "@/lib/http";
+import { limits, tooManyRequests } from "@/lib/rate-limit";
 import { isEnvAdmin, normalizeEmail, requireSession } from "@/lib/auth";
 import { deleteUser, setPassword, setRole } from "@/lib/users-store";
 import { updateUserSchema } from "@/lib/validations/user";
@@ -7,6 +9,17 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ email: string }> };
+
+/** The email from the URL. A stray "%" made decodeURIComponent throw, which surfaced as a 500. */
+function emailParam(raw: string): string {
+  let value = raw;
+  try {
+    value = decodeURIComponent(raw);
+  } catch {
+    // Not percent-encoded: use it as it is.
+  }
+  return normalizeEmail(value);
+}
 
 function notFound() {
   return NextResponse.json({ error: "That user no longer exists." }, { status: 404 });
@@ -23,15 +36,14 @@ function permanent() {
 export async function PATCH(request: Request, { params }: Params) {
   const auth = await requireSession({ admin: true });
   if (auth.response) return auth.response;
-  const email = normalizeEmail(decodeURIComponent((await params).email));
+  const wait = limits.adminWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of user changes in a short time. Please wait a while and try again.");
+  const email = emailParam((await params).email);
   if (isEnvAdmin(email)) return permanent();
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-  }
+  const read = await readJsonBody(request);
+  if (read.response) return read.response;
+  const { body } = read;
   const parsed = updateUserSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -64,7 +76,9 @@ export async function PATCH(request: Request, { params }: Params) {
 export async function DELETE(_request: Request, { params }: Params) {
   const auth = await requireSession({ admin: true });
   if (auth.response) return auth.response;
-  const email = normalizeEmail(decodeURIComponent((await params).email));
+  const wait = limits.adminWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of user changes in a short time. Please wait a while and try again.");
+  const email = emailParam((await params).email);
   if (isEnvAdmin(email)) return permanent();
   // The caller is an admin and can't remove themselves, so at least one admin always remains.
   if (email === auth.session.email) {

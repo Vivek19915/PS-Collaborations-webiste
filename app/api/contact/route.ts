@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
+import { readJsonBody } from "@/lib/http";
 import { Resend } from "resend";
 import { contactFormSchema } from "@/lib/validations/contact";
 import { SERVICE_INTEREST_OPTIONS, SITE } from "@/lib/site-config";
+import { clientIp, limits, tooManyRequests } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -15,12 +17,9 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-  }
+  const read = await readJsonBody(request);
+  if (read.response) return read.response;
+  const { body } = read;
 
   const parsed = contactFormSchema.safeParse(body);
   if (!parsed.success) {
@@ -38,6 +37,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  const ipWait = limits.contactByIp.consume(clientIp(request));
+  if (ipWait) {
+    return tooManyRequests(ipWait, "You've sent several inquiries already. Please try again later or email us directly.");
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CONTACT_TO_EMAIL || SITE.email;
   const fromEmail = process.env.CONTACT_FROM_EMAIL || "PS Collaborations Website <onboarding@resend.dev>";
@@ -53,6 +57,13 @@ export async function POST(request: Request) {
   const serviceLabel =
     SERVICE_INTEREST_OPTIONS.find((option) => option.value === serviceInterest)?.label ??
     serviceInterest;
+
+  // Site-wide cap last, so rejected or misconfigured submissions don't use it up.
+  const dailyWait = limits.emailsPerDay.consume("all");
+  if (dailyWait) {
+    console.warn("Daily email cap reached; contact submission refused.");
+    return tooManyRequests(dailyWait, "We can't take more inquiries online today. Please email us directly.");
+  }
 
   const resend = new Resend(apiKey);
 
