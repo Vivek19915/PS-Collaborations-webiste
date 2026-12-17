@@ -1,8 +1,9 @@
 import "server-only";
-import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { findUser, type Role } from "@/lib/users-store";
+import { passwordMatches, safeEqual } from "@/lib/password-hash";
 
 /**
  * Login for job posting and user management.
@@ -76,37 +77,16 @@ export function authConfigured(): boolean {
   return !!getSecret();
 }
 
-function safeEqual(a: string, b: string): boolean {
-  const ab = Buffer.from(a);
-  const bb = Buffer.from(b);
-  if (ab.length !== bb.length) {
-    // Still spend the comparison time so length isn't leaked by timing.
-    timingSafeEqual(ab, ab);
-    return false;
-  }
-  return timingSafeEqual(ab, bb);
-}
-
-/**
- * `stored` is "scrypt$salt$hash" (users.json), "scrypt:salt:hash" (env files — Next.js expands
- * `$` in .env files, so the hash script prints this form), or, for env admins, a plain password.
- */
-function passwordMatches(stored: string, given: string): boolean {
-  if (stored.startsWith("scrypt$") || stored.startsWith("scrypt:")) {
-    const [, salt, hash] = stored.split(stored[6]);
-    if (!salt || !hash) return false;
-    return safeEqual(scryptSync(given, salt, 64).toString("hex"), hash);
-  }
-  return safeEqual(stored, given);
-}
-
 const DUMMY_HASH = `scrypt$00000000000000000000000000000000$${"0".repeat(128)}`;
 
-/** Returns the account when the credentials are valid, otherwise null. */
+/**
+ * Returns the account when the credentials are valid, otherwise null.
+ * Throws HashBusyError (lib/password-hash.ts) when the server is busy checking other passwords.
+ */
 export async function verifyCredentials(email: string, password: string): Promise<Account | null> {
   const account = await findAccount(normalizeEmail(email));
   // Hash even for unknown emails so response time doesn't reveal which accounts exist.
-  const ok = passwordMatches(account?.passwordHash ?? DUMMY_HASH, password);
+  const ok = await passwordMatches(account?.passwordHash ?? DUMMY_HASH, password);
   return account && ok ? account : null;
 }
 

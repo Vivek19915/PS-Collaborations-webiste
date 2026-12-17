@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { readJsonBody } from "@/lib/http";
 import { requireSession, startSession, verifyCredentials } from "@/lib/auth";
 import { clientIp, limits, tooManyRequests } from "@/lib/rate-limit";
+import { busyResponse, HashBusyError } from "@/lib/password-hash";
 import { setPassword } from "@/lib/users-store";
 import { changeOwnPasswordSchema } from "@/lib/validations/user";
 
@@ -37,7 +38,14 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!(await verifyCredentials(email, parsed.data.currentPassword))) {
+  let current;
+  try {
+    current = await verifyCredentials(email, parsed.data.currentPassword);
+  } catch (err) {
+    if (err instanceof HashBusyError) return busyResponse();
+    throw err;
+  }
+  if (!current) {
     limits.loginByIp.hit(ip);
     limits.loginByAccount.hit(email);
     return NextResponse.json({ error: "Your current password is incorrect." }, { status: 400 });

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { readJsonBody } from "@/lib/http";
 import { authConfigured, isEnvAdmin, normalizeEmail, startSession, verifyCredentials } from "@/lib/auth";
 import { clientIp, limits, tooManyRequests } from "@/lib/rate-limit";
+import { busyResponse, HashBusyError } from "@/lib/password-hash";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,7 +43,13 @@ export async function POST(request: Request) {
   const accountWait = accountLimited ? limits.loginByAccount.retryAfter(email) : 0;
   if (accountWait) return tooManyRequests(accountWait, TOO_MANY);
 
-  const account = await verifyCredentials(email, parsed.data.password);
+  let account;
+  try {
+    account = await verifyCredentials(email, parsed.data.password);
+  } catch (err) {
+    if (err instanceof HashBusyError) return busyResponse();
+    throw err;
+  }
   if (!account) {
     limits.loginByIp.hit(ip);
     if (accountLimited) limits.loginByAccount.hit(email);
