@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { METHODOLOGY, CORE_VALUES } from "@/lib/site-config";
+import { ABOUT, METHODOLOGY, CORE_VALUES } from "@/lib/site-config";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { Team } from "@/components/sections/team";
 import { Stats } from "@/components/sections/stats";
 import { VisionMission } from "@/components/sections/vision-mission";
+import { JsonLd } from "@/components/json-ld";
+import { webPageJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd("AboutPage", "About PS Collaborations", "/about")} />
       <section className="border-b border-border bg-slate-50 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
@@ -25,13 +28,10 @@ export default function AboutPage() {
               About PS Collaborations
             </span>
             <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-brand-navy balance sm:text-5xl">
-              A delivery partner that treats your roadmap like our own
+              {ABOUT.headline}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              We&apos;re a Hyderabad-based consulting and outsourcing partner
-              built around one idea: businesses need dependable capacity —
-              in technology, people, or growth — that they can plan around,
-              not just capacity they can hire.
+              {ABOUT.intro}
             </p>
           </Reveal>
         </div>
@@ -45,13 +45,7 @@ export default function AboutPage() {
                 Who We Are
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                PS Collaborations is a knowledge-based IT services and HR
-                consulting company located in Hyderabad, offering a wide
-                array of services and solutions. We&apos;re committed to
-                quality service for our clients and to delivering the best
-                solutions in the industry — our knowledge base is an asset to
-                understanding your requirements based on industry
-                specifications.
+                {ABOUT.whoWeAre}
               </p>
             </div>
           </Reveal>
@@ -61,10 +55,7 @@ export default function AboutPage() {
                 How We Invest In Our Team
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                We hire the best people in the profession and invest in their
-                professional development through education, frequent
-                interaction with our partners, mentorship, and regular
-                travel.
+                {ABOUT.teamInvestment}
               </p>
             </div>
           </Reveal>

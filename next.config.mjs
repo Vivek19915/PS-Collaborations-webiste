@@ -27,7 +27,40 @@ const nextConfig = {
   // Don't advertise "X-Powered-By: Next.js" to attackers.
   poweredByHeader: false,
   headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // RFC 8288: point AI agents at the site summary and the Markdown homepage.
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="describedby"; type="text/plain", </md>; rel="alternate"; type="text/markdown"',
+          },
+        ],
+      },
+    ];
+  },
+  rewrites() {
+    // Agents that ask for Markdown (Accept: text/markdown) get the /md version
+    // of the same page; browsers keep getting HTML. beforeFiles: these pages exist,
+    // so the rewrite must run before Next matches them.
+    const wantsMarkdown = [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }];
+    const pages = [
+      ["/", "/md"],
+      ["/about", "/md/about"],
+      ["/services", "/md/services"],
+      ["/services/:slug", "/md/services/:slug"],
+      ["/careers", "/md/careers"],
+      ["/careers/:id", "/md/careers/:id"],
+      ["/contact", "/md/contact"],
+      ["/blog", "/md/blog"],
+      ["/blog/page/:page", "/md/blog/page/:page"],
+      ["/blog/:slug", "/md/blog/:slug"],
+    ];
+    return {
+      beforeFiles: pages.map(([source, destination]) => ({ source, destination, has: wantsMarkdown })),
+    };
   },
   // Dev server (Turbopack)
   turbopack: {

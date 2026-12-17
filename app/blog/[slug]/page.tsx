@@ -14,6 +14,8 @@ import { BlogCard } from "@/components/blog/blog-card";
 import { Reveal } from "@/components/motion/reveal";
 import { SITE } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd, ORG_ID } from "@/lib/structured-data";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -57,16 +59,20 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: { "@type": "Organization", name: SITE.name },
-    publisher: { "@type": "Organization", name: SITE.name },
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    ...(post.coverImage ? { image: `${SITE.url}${post.coverImage}` } : {}),
     mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          ["Blog", "/blog"],
+          [post.title, `/blog/${post.slug}`],
+        ])}
       />
 
       <article className="bg-background py-16 sm:py-20">

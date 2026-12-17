@@ -48,6 +48,12 @@ export const SITE = {
     country: "India",
   },
   hours: "Mon – Sat, 9:30 AM – 6:30 PM IST",
+  /** The same hours, for structured data (24-hour clock, IST). Keep in step with `hours`. */
+  openingHours: {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:30",
+    closes: "18:30",
+  },
 } as const;
 
 export const NAV_LINKS = [
@@ -1754,6 +1760,17 @@ export const NAV_MENU: NavMenuItem[] = [
     ],
   },
 ];
+
+/** About page copy, shared by the page and its Markdown version for AI agents. */
+export const ABOUT = {
+  headline: "A delivery partner that treats your roadmap like our own",
+  intro:
+    "We're a Hyderabad-based consulting and outsourcing partner built around one idea: businesses need dependable capacity — in technology, people, or growth — that they can plan around, not just capacity they can hire.",
+  whoWeAre:
+    "PS Collaborations is a knowledge-based IT services and HR consulting company located in Hyderabad, offering a wide array of services and solutions. We're committed to quality service for our clients and to delivering the best solutions in the industry — our knowledge base is an asset to understanding your requirements based on industry specifications.",
+  teamInvestment:
+    "We hire the best people in the profession and invest in their professional development through education, frequent interaction with our partners, mentorship, and regular travel.",
+};
 
 export const VISION_MISSION = [
   "To always be the most preferred vendor for our esteemed clients.",
