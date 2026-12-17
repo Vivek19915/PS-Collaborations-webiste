@@ -3,6 +3,8 @@ import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { SITE } from "@/lib/site-config";
 import { Reveal } from "@/components/motion/reveal";
+import { JsonLd } from "@/components/json-ld";
+import { webPageJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -13,6 +15,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
+    <>
+      <JsonLd data={webPageJsonLd("ContactPage", "Contact PS Collaborations", "/contact")} />
     <section className="bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -88,5 +92,6 @@ export default function ContactPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

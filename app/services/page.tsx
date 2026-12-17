@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { SERVICE_PILLARS } from "@/lib/site-config";
 import { ServiceCard } from "@/components/service-card";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd, servicesListJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -16,6 +18,8 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesListJsonLd} />
+      <JsonLd data={breadcrumbJsonLd([["Services", "/services"]])} />
       <section className="border-b border-border bg-slate-50 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
