@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SERVICE_INTEREST_OPTIONS } from "@/lib/site-config";
 
 export const contactFormSchema = z.object({
   fullName: z
@@ -10,6 +11,7 @@ export const contactFormSchema = z.object({
     .string()
     .trim()
     .min(1, "Work email is required.")
+    .max(254, "Email is too long.")
     .email("Please enter a valid email address."),
   phone: z
     .string()
@@ -19,7 +21,11 @@ export const contactFormSchema = z.object({
     .regex(/^[0-9+\-()\s]+$/, "Please enter a valid phone number."),
   serviceInterest: z
     .string()
-    .min(1, "Please select a service of interest."),
+    .min(1, "Please select a service of interest.")
+    .refine(
+      (value) => SERVICE_INTEREST_OPTIONS.some((option) => option.value === value),
+      "Please select a service of interest."
+    ),
   projectBrief: z
     .string()
     .trim()

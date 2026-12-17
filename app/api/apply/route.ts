@@ -29,7 +29,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const { fullName, email, phone, roleTitle, resumeLink, coverNote } = parsed.data;
+  const { fullName, email, phone, roleTitle, resumeLink, coverNote, website } = parsed.data;
+
+  // Honeypot: real users never fill this field.
+  if (website) {
+    return NextResponse.json({ ok: true });
+  }
 
   const ipWait = limits.applyByIp.consume(clientIp(request));
   if (ipWait) {
