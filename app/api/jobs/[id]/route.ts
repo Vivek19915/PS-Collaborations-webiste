@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readJsonBody } from "@/lib/http";
+import { limits, tooManyRequests } from "@/lib/rate-limit";
 import { jobFormSchema } from "@/lib/validations/job";
 import { deleteJob, updateJob } from "@/lib/jobs-store";
 import { requireSession } from "@/lib/auth";
@@ -14,6 +15,8 @@ function failure() {
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireSession();
   if (auth.response) return auth.response;
+  const wait = limits.jobWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of job changes in a short time. Please wait a while and try again.");
   const { id } = await params;
 
   const read = await readJsonBody(request);
@@ -37,6 +40,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireSession();
   if (auth.response) return auth.response;
+  const wait = limits.jobWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of job changes in a short time. Please wait a while and try again.");
   const { id } = await params;
   try {
     const result = await deleteJob(id);

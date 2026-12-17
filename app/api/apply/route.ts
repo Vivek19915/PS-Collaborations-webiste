@@ -3,6 +3,7 @@ import { readJsonBody } from "@/lib/http";
 import { Resend } from "resend";
 import { applicationFormSchema } from "@/lib/validations/application";
 import { SITE } from "@/lib/site-config";
+import { clientIp, limits, tooManyRequests } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -30,6 +31,11 @@ export async function POST(request: Request) {
 
   const { fullName, email, phone, roleTitle, resumeLink, coverNote } = parsed.data;
 
+  const ipWait = limits.applyByIp.consume(clientIp(request));
+  if (ipWait) {
+    return tooManyRequests(ipWait, "You've sent several applications already. Please try again later or email your resume directly.");
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CAREERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || SITE.email;
   const fromEmail =
@@ -41,6 +47,13 @@ export async function POST(request: Request) {
       { error: "The application service is temporarily unavailable. Please email your resume directly." },
       { status: 500 }
     );
+  }
+
+  // Site-wide cap last, so rejected or misconfigured submissions don't use it up.
+  const dailyWait = limits.emailsPerDay.consume("all");
+  if (dailyWait) {
+    console.warn("Daily email cap reached; application submission refused.");
+    return tooManyRequests(dailyWait, "We can't take more applications online today. Please email your resume directly.");
   }
 
   const resend = new Resend(apiKey);

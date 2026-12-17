@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readJsonBody } from "@/lib/http";
+import { limits, tooManyRequests } from "@/lib/rate-limit";
 import { jobFormSchema } from "@/lib/validations/job";
 import { createJob, listJobs } from "@/lib/jobs-store";
 import { requireSession } from "@/lib/auth";
@@ -19,6 +20,8 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await requireSession();
   if (auth.response) return auth.response;
+  const wait = limits.jobWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of job changes in a short time. Please wait a while and try again.");
 
   const read = await readJsonBody(request);
   if (read.response) return read.response;

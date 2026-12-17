@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readJsonBody } from "@/lib/http";
+import { limits, tooManyRequests } from "@/lib/rate-limit";
 import { isEnvAdmin, normalizeEmail, requireSession } from "@/lib/auth";
 import { deleteUser, setPassword, setRole } from "@/lib/users-store";
 import { updateUserSchema } from "@/lib/validations/user";
@@ -24,6 +25,8 @@ function permanent() {
 export async function PATCH(request: Request, { params }: Params) {
   const auth = await requireSession({ admin: true });
   if (auth.response) return auth.response;
+  const wait = limits.adminWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of user changes in a short time. Please wait a while and try again.");
   const email = normalizeEmail(decodeURIComponent((await params).email));
   if (isEnvAdmin(email)) return permanent();
 
@@ -62,6 +65,8 @@ export async function PATCH(request: Request, { params }: Params) {
 export async function DELETE(_request: Request, { params }: Params) {
   const auth = await requireSession({ admin: true });
   if (auth.response) return auth.response;
+  const wait = limits.adminWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of user changes in a short time. Please wait a while and try again.");
   const email = normalizeEmail(decodeURIComponent((await params).email));
   if (isEnvAdmin(email)) return permanent();
   // The caller is an admin and can't remove themselves, so at least one admin always remains.

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readJsonBody } from "@/lib/http";
+import { limits, tooManyRequests } from "@/lib/rate-limit";
 import { isEnvAdmin, requireSession } from "@/lib/auth";
 import { createUser } from "@/lib/users-store";
 import { listAllUsers } from "@/lib/user-directory";
@@ -25,6 +26,8 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await requireSession({ admin: true });
   if (auth.response) return auth.response;
+  const wait = limits.adminWritesByAccount.consume(auth.session.email);
+  if (wait) return tooManyRequests(wait, "You've made a lot of user changes in a short time. Please wait a while and try again.");
 
   const read = await readJsonBody(request);
   if (read.response) return read.response;
