@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readJsonBody } from "@/lib/http";
 import { Resend } from "resend";
 import { contactFormSchema } from "@/lib/validations/contact";
 import { SERVICE_INTEREST_OPTIONS, SITE } from "@/lib/site-config";
@@ -15,12 +16,9 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-  }
+  const read = await readJsonBody(request);
+  if (read.response) return read.response;
+  const { body } = read;
 
   const parsed = contactFormSchema.safeParse(body);
   if (!parsed.success) {

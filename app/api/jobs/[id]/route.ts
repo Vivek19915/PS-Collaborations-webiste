@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readJsonBody } from "@/lib/http";
 import { jobFormSchema } from "@/lib/validations/job";
 import { deleteJob, updateJob } from "@/lib/jobs-store";
 import { requireSession } from "@/lib/auth";
@@ -15,12 +16,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   if (auth.response) return auth.response;
   const { id } = await params;
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-  }
+  const read = await readJsonBody(request);
+  if (read.response) return read.response;
+  const { body } = read;
   const parsed = jobFormSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Please check the form for errors." }, { status: 400 });

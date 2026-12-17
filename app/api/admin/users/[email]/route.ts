@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readJsonBody } from "@/lib/http";
 import { isEnvAdmin, normalizeEmail, requireSession } from "@/lib/auth";
 import { deleteUser, setPassword, setRole } from "@/lib/users-store";
 import { updateUserSchema } from "@/lib/validations/user";
@@ -26,12 +27,9 @@ export async function PATCH(request: Request, { params }: Params) {
   const email = normalizeEmail(decodeURIComponent((await params).email));
   if (isEnvAdmin(email)) return permanent();
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-  }
+  const read = await readJsonBody(request);
+  if (read.response) return read.response;
+  const { body } = read;
   const parsed = updateUserSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
