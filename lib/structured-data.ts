@@ -13,55 +13,58 @@ const WEBSITE_ID = abs("/#website");
 
 const founder = TEAM.find((member) => /founder/i.test(member.title));
 
-/** Site-wide: the business and the website. Rendered once, in the root layout. */
-export const siteJsonLd = {
+/**
+ * The business, rendered once in the root layout as its own top-level block.
+ * Plain "LocalBusiness" on purpose: some checkers only recognise the exact
+ * types Organization/LocalBusiness and don't look inside @graph, and
+ * schema.org no longer recommends the ProfessionalService subtype.
+ */
+export const businessJsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      // ProfessionalService is a LocalBusiness (and so an Organization) type.
-      "@type": "ProfessionalService",
-      "@id": ORG_ID,
-      name: SITE.name,
-      url: SITE.url,
-      logo: { "@type": "ImageObject", url: abs("/logo.png") },
-      image: abs("/logo.png"),
-      description: SITE.description,
-      email: SITE.email,
-      telephone: SITE.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: SITE.address.street,
-        addressLocality: SITE.address.city,
-        addressRegion: SITE.address.state,
-        postalCode: SITE.address.zip,
-        addressCountry: "IN",
-      },
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: SITE.openingHours.days,
-        opens: SITE.openingHours.opens,
-        closes: SITE.openingHours.closes,
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: SITE.phone,
-        email: SITE.email,
-        contactType: "sales",
-      },
-      ...(founder ? { founder: { "@type": "Person", name: founder.name, jobTitle: founder.title } } : {}),
-      knowsAbout: SERVICE_PILLARS.map((service) => service.name),
-      sameAs: SOCIAL_LINKS.map((link) => link.href),
-    },
-    {
-      "@type": "WebSite",
-      "@id": WEBSITE_ID,
-      url: SITE.url,
-      name: SITE.name,
-      description: SITE.description,
-      inLanguage: "en",
-      publisher: { "@id": ORG_ID },
-    },
-  ],
+  "@type": "LocalBusiness",
+  "@id": ORG_ID,
+  name: SITE.name,
+  url: SITE.url,
+  logo: { "@type": "ImageObject", url: abs("/logo.png") },
+  image: abs("/logo.png"),
+  description: SITE.description,
+  email: SITE.email,
+  telephone: SITE.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.city,
+    addressRegion: SITE.address.state,
+    postalCode: SITE.address.zip,
+    addressCountry: "IN",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: SITE.openingHours.days,
+    opens: SITE.openingHours.opens,
+    closes: SITE.openingHours.closes,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: SITE.phone,
+    email: SITE.email,
+    contactType: "sales",
+  },
+  ...(founder ? { founder: { "@type": "Person", name: founder.name, jobTitle: founder.title } } : {}),
+  knowsAbout: SERVICE_PILLARS.map((service) => service.name),
+  sameAs: SOCIAL_LINKS.map((link) => link.href),
+};
+
+/** The website itself, also rendered in the root layout. */
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: SITE.url,
+  name: SITE.name,
+  description: SITE.description,
+  inLanguage: "en",
+  publisher: { "@id": ORG_ID },
 };
 
 /** BreadcrumbList from [name, path] pairs, starting at Home. */
