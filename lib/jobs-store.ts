@@ -16,14 +16,31 @@ const OVERRIDES_FILE = path.join(DATA_DIR, "job-overrides.json");
 /** Edits/deletions applied on top of the built-in jobs in site-config.ts. */
 type Overrides = { edits: Record<string, Partial<CareerRole>>; deleted: string[] };
 
-async function readOverrides(): Promise<Overrides> {
+/**
+ * Parsed contents of a data file, or undefined if it doesn't exist.
+ * `tolerant` (for pages that only display jobs): a damaged file is logged and
+ * treated as empty, so the careers pages keep working. Writes read strictly,
+ * so they fail instead of overwriting a damaged file and losing its contents.
+ */
+async function readJson(file: string, tolerant: boolean): Promise<unknown> {
   try {
-    const parsed = JSON.parse(await fs.readFile(OVERRIDES_FILE, "utf8"));
-    return { edits: parsed.edits ?? {}, deleted: parsed.deleted ?? [] };
+    return JSON.parse(await fs.readFile(file, "utf8"));
   } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") return { edits: {}, deleted: [] };
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    if (tolerant && err instanceof SyntaxError) {
+      console.error(`${file} is not valid JSON; treating it as empty until it is fixed.`, err);
+      return undefined;
+    }
     throw err;
   }
+}
+
+async function readOverrides(tolerant = false): Promise<Overrides> {
+  const parsed = (await readJson(OVERRIDES_FILE, tolerant)) as Partial<Overrides> | undefined;
+  return {
+    edits: parsed?.edits && typeof parsed.edits === "object" ? parsed.edits : {},
+    deleted: Array.isArray(parsed?.deleted) ? parsed.deleted : [],
+  };
 }
 
 async function writeOverrides(overrides: Overrides) {
@@ -43,15 +60,9 @@ function locked<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
-async function readAll(): Promise<StoredJob[]> {
-  try {
-    const raw = await fs.readFile(FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw err;
-  }
+async function readAll(tolerant = false): Promise<StoredJob[]> {
+  const parsed = await readJson(FILE, tolerant);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 async function writeAll(jobs: StoredJob[]) {
@@ -94,15 +105,15 @@ function fromForm(v: JobFormValues) {
 }
 
 export async function listJobs(): Promise<CareerRole[]> {
-  const jobs = await readAll();
+  const jobs = await readAll(true);
   return jobs
-    .sort((a, b) => b.postedAt.localeCompare(a.postedAt))
+    .sort((a, b) => String(b.postedAt ?? "").localeCompare(String(a.postedAt ?? "")))
     .map(toPublic);
 }
 
 /** Every visible job: posted ones first, then built-in ones with edits/deletions applied. */
 export async function getAllRoles(): Promise<CareerRole[]> {
-  const [posted, overrides] = await Promise.all([listJobs(), readOverrides()]);
+  const [posted, overrides] = await Promise.all([listJobs(), readOverrides(true)]);
   const builtin = CAREER_ROLES.filter((r) => !overrides.deleted.includes(r.id)).map((r) => ({
     ...r,
     ...overrides.edits[r.id],
