@@ -18,7 +18,7 @@ export default async function CareersPage() {
   const roles = await getAllRoles();
   return (
     <>
-      <section className="bg-background pt-16 pb-10 sm:pt-20">
+      <section className="bg-background pt-10 pb-10 sm:pt-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">

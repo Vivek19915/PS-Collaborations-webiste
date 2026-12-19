@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, ClipboardPaste, Loader2, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
@@ -18,6 +18,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  NewOptionItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { CareerRole } from "@/lib/site-config";
 import { parseJobPost } from "@/lib/parse-job-post";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -93,10 +102,7 @@ function valuesFromRole(role: CareerRole): JobFormValues {
 
 const NEW_CATEGORY = "__new__";
 
-const selectClass =
-  "h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive";
-
-function Field({
+export function Field({
   label,
   htmlFor,
   labelId,
@@ -128,7 +134,7 @@ function Field({
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-4 border-t border-border/70 pt-5 first:border-t-0 first:pt-0">
       <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{title}</h3>
@@ -372,19 +378,20 @@ export function PostJobDialog({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Category" htmlFor="job-category" required error={errors.category?.message}>
-                <select
-                  id="job-category"
-                  className={selectClass}
-                  value={customCategory ? NEW_CATEGORY : category}
-                  onChange={(e) => handleCategoryChange(e.target.value)}
-                >
-                  {categories.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                  <option value={NEW_CATEGORY}>Other (add new)…</option>
-                </select>
+                <Select value={customCategory ? NEW_CATEGORY : category} onValueChange={handleCategoryChange}>
+                  <SelectTrigger id="job-category" className="w-full" aria-invalid={!!errors.category}>
+                    <SelectValue placeholder="Choose a category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {categories.map((c) => (
+                      <SelectItem key={c} value={c}>
+                        {c}
+                      </SelectItem>
+                    ))}
+                    <SelectSeparator />
+                    <NewOptionItem value={NEW_CATEGORY}>Other (add new)…</NewOptionItem>
+                  </SelectContent>
+                </Select>
                 {customCategory && (
                   <Input
                     autoFocus
@@ -444,22 +451,30 @@ export function PostJobDialog({
                 required
                 error={errors.hiringTimeline?.message}
               >
-                <select
-                  id="job-timeline"
-                  className={cn(selectClass, "invalid:text-muted-foreground")}
-                  required
-                  aria-invalid={!!errors.hiringTimeline}
-                  {...register("hiringTimeline")}
-                >
-                  <option value="" disabled>
-                    Select an option
-                  </option>
-                  {HIRING_TIMELINES.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
+                <Controller
+                  name="hiringTimeline"
+                  control={control}
+                  render={({ field }) => (
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <SelectTrigger
+                        id="job-timeline"
+                        ref={field.ref}
+                        onBlur={field.onBlur}
+                        className="w-full"
+                        aria-invalid={!!errors.hiringTimeline}
+                      >
+                        <SelectValue placeholder="Select an option" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {HIRING_TIMELINES.map((t) => (
+                          <SelectItem key={t} value={t}>
+                            {t}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
               </Field>
 
               <Field
@@ -516,13 +531,24 @@ export function PostJobDialog({
               )}
             >
               <Field label="Show pay by" htmlFor="job-pay-mode">
-                <select id="job-pay-mode" className={selectClass} {...register("payMode")}>
-                  {PAY_MODES.map((m) => (
-                    <option key={m.value} value={m.value}>
-                      {m.label}
-                    </option>
-                  ))}
-                </select>
+                <Controller
+                  name="payMode"
+                  control={control}
+                  render={({ field }) => (
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <SelectTrigger id="job-pay-mode" ref={field.ref} onBlur={field.onBlur} className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {PAY_MODES.map((m) => (
+                          <SelectItem key={m.value} value={m.value}>
+                            {m.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
               </Field>
 
               {payMode === "range" && (
@@ -545,13 +571,24 @@ export function PostJobDialog({
 
               {payMode !== "custom" && payMode !== "none" && (
                 <Field label="Rate" htmlFor="job-pay-rate">
-                  <select id="job-pay-rate" className={selectClass} {...register("payRate")}>
-                    {PAY_RATES.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    name="payRate"
+                    control={control}
+                    render={({ field }) => (
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger id="job-pay-rate" ref={field.ref} onBlur={field.onBlur} className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {PAY_RATES.map((r) => (
+                            <SelectItem key={r} value={r}>
+                              {r}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  />
                 </Field>
               )}
 

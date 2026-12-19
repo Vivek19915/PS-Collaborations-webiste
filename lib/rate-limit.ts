@@ -112,6 +112,10 @@ export const limits = {
   }),
   /** Job posts, edits and deletions per signed-in account. */
   jobWritesByAccount: createRateLimiter({ limit: 30, windowMs: HOUR }),
+  /** Blog posts, edits and deletions per account. */
+  blogWritesByAccount: createRateLimiter({ limit: 30, windowMs: HOUR }),
+  /** Blog image uploads per account. */
+  blogImageUploadsByAccount: createRateLimiter({ limit: 60, windowMs: HOUR }),
   /** User additions, resets, role changes and removals per admin. */
   adminWritesByAccount: createRateLimiter({ limit: 30, windowMs: HOUR }),
 };

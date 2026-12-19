@@ -15,7 +15,7 @@ export default async function ManageUsersPage() {
   const session = await getSession();
 
   return (
-    <section className="bg-background py-16 sm:py-20">
+    <section className="bg-background pt-10 pb-16 sm:pt-12 sm:pb-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {!session ? (
           <AdminSignInPrompt />

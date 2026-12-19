@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
-import {
-  ALL_POSTS,
-  getPostBySlug,
-  getRelatedPosts,
-  formatBlogDate,
-  BLOG_CATEGORY_STYLES,
-} from "@/lib/blog";
+import { relatedPosts, formatBlogDate, categoryStyle, categoryOptions } from "@/lib/blog";
+import { getAllPosts } from "@/lib/blog-store";
+import { getSession } from "@/lib/auth";
 import { PostBody } from "@/components/blog/post-body";
+import { BlogOwnerActions } from "@/components/blog/blog-owner-actions";
 import { BlogCard } from "@/components/blog/blog-card";
 import { Reveal } from "@/components/motion/reveal";
 import { SITE } from "@/lib/site-config";
@@ -21,13 +18,12 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  return ALL_POSTS.map((post) => ({ slug: post.slug }));
-}
+// Signed-in team members publish and edit posts from the website, so read them on each request.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = (await getAllPosts()).find((p) => p.slug === slug);
   if (!post) return {};
 
   return {
@@ -47,11 +43,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const [posts, session] = await Promise.all([getAllPosts(), getSession()]);
+  const post = posts.find((p) => p.slug === slug);
 
   if (!post) notFound();
 
-  const related = getRelatedPosts(post);
+  const related = relatedPosts(posts, post);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -75,21 +72,24 @@ export default async function BlogPostPage({ params }: Props) {
         ])}
       />
 
-      <article className="bg-background py-16 sm:py-20">
+      <article className="bg-background pt-10 pb-16 sm:pt-12 sm:pb-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand-indigo"
-            >
-              <ArrowLeft className="size-4" />
-              Back to Blog
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand-indigo"
+              >
+                <ArrowLeft className="size-4" />
+                Back to Blog
+              </Link>
+              {session ? <BlogOwnerActions post={post} categories={categoryOptions(posts)} /> : null}
+            </div>
 
             <span
               className={cn(
                 "mt-6 inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-semibold",
-                BLOG_CATEGORY_STYLES[post.category]
+                categoryStyle(post.category)
               )}
             >
               {post.category}
