@@ -49,7 +49,7 @@ export default async function ServiceDetailPage({
           [service.name, `/services/${service.slug}`],
         ])}
       />
-      <section className="border-b border-border bg-slate-50 py-16 sm:py-20">
+      <section className="border-b border-border bg-slate-50 pt-10 pb-16 sm:pt-12 sm:pb-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
             <Link

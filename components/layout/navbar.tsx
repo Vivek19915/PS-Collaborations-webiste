@@ -19,6 +19,7 @@ import {
   UsersRound,
   KeyRound,
   LogOut,
+  PenLine,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -315,6 +316,15 @@ export function Navbar() {
                   <p className="text-[11px] font-medium text-slate-500">Signed in as</p>
                   <p className="truncate text-sm font-semibold text-brand-navy">{user.email}</p>
                   <div className="mt-2 flex flex-col gap-0.5">
+                    <SheetClose asChild>
+                      <Link
+                        href="/blog?write=1"
+                        className="flex items-center gap-2.5 rounded-md px-2 py-2 text-sm text-slate-700 hover:bg-muted"
+                      >
+                        <PenLine className="size-4 text-slate-500" />
+                        Write a blog post
+                      </Link>
+                    </SheetClose>
                     {isAdmin && (
                       <SheetClose asChild>
                         <Link

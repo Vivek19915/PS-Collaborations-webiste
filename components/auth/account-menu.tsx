@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
-import { ChevronDown, KeyRound, LogOut, UsersRound } from "lucide-react";
+import { ChevronDown, KeyRound, LogOut, PenLine, UsersRound } from "lucide-react";
 import { cn } from "cn";
 import { useAuth } from "@/components/auth/auth-provider";
 
@@ -45,6 +45,12 @@ export function AccountMenu() {
           </div>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
 
+          <DropdownMenu.Item asChild className={itemClass}>
+            <Link href="/blog?write=1">
+              <PenLine className="size-4 text-slate-500" />
+              Write a blog post
+            </Link>
+          </DropdownMenu.Item>
           {user.role === "admin" && (
             <DropdownMenu.Item asChild className={itemClass}>
               <Link href="/admin/users">

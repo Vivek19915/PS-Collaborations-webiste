@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={webPageJsonLd("ContactPage", "Contact PS Collaborations", "/contact")} />
-    <section className="bg-background py-16 sm:py-20">
+    <section className="bg-background pt-10 pb-16 sm:pt-12 sm:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">

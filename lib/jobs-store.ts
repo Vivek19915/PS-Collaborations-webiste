@@ -1,8 +1,8 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { promises as fs } from "node:fs";
 import path from "node:path";
 import { DATA_DIR } from "@/lib/data-dir";
+import { createLock, readJsonFile, writeJsonFile } from "@/lib/json-file";
 import { CAREER_ROLES, type CareerRole } from "@/lib/site-config";
 import type { JobFormValues } from "@/lib/validations/job";
 import { composeSalary, composeType, splitLines } from "@/lib/validations/job";
@@ -16,60 +16,29 @@ const OVERRIDES_FILE = path.join(DATA_DIR, "job-overrides.json");
 /** Edits/deletions applied on top of the built-in jobs in site-config.ts. */
 type Overrides = { edits: Record<string, Partial<CareerRole>>; deleted: string[] };
 
-/**
- * Parsed contents of a data file, or undefined if it doesn't exist.
- * `tolerant` (for pages that only display jobs): a damaged file is logged and
- * treated as empty, so the careers pages keep working. Writes read strictly,
- * so they fail instead of overwriting a damaged file and losing its contents.
- */
-async function readJson(file: string, tolerant: boolean): Promise<unknown> {
-  try {
-    return JSON.parse(await fs.readFile(file, "utf8"));
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") return undefined;
-    if (tolerant && err instanceof SyntaxError) {
-      console.error(`${file} is not valid JSON; treating it as empty until it is fixed.`, err);
-      return undefined;
-    }
-    throw err;
-  }
-}
-
 async function readOverrides(tolerant = false): Promise<Overrides> {
-  const parsed = (await readJson(OVERRIDES_FILE, tolerant)) as Partial<Overrides> | undefined;
+  const parsed = (await readJsonFile(OVERRIDES_FILE, tolerant)) as Partial<Overrides> | undefined;
   return {
     edits: parsed?.edits && typeof parsed.edits === "object" ? parsed.edits : {},
     deleted: Array.isArray(parsed?.deleted) ? parsed.deleted : [],
   };
 }
 
-async function writeOverrides(overrides: Overrides) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const tmp = `${OVERRIDES_FILE}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(overrides, null, 2), "utf8");
-  await fs.rename(tmp, OVERRIDES_FILE);
+function writeOverrides(overrides: Overrides) {
+  return writeJsonFile(OVERRIDES_FILE, overrides);
 }
 
 const isPosted = (id: string) => id.startsWith("posted-");
 
-// Serialise read-modify-write cycles so concurrent requests can't clobber each other.
-let queue: Promise<unknown> = Promise.resolve();
-function locked<T>(fn: () => Promise<T>): Promise<T> {
-  const run = queue.then(fn, fn);
-  queue = run.catch(() => undefined);
-  return run;
-}
+const locked = createLock();
 
 async function readAll(tolerant = false): Promise<StoredJob[]> {
-  const parsed = await readJson(FILE, tolerant);
+  const parsed = await readJsonFile(FILE, tolerant);
   return Array.isArray(parsed) ? parsed : [];
 }
 
-async function writeAll(jobs: StoredJob[]) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const tmp = `${FILE}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(jobs, null, 2), "utf8");
-  await fs.rename(tmp, FILE);
+function writeAll(jobs: StoredJob[]) {
+  return writeJsonFile(FILE, jobs);
 }
 
 function toPublic(job: StoredJob): CareerRole {

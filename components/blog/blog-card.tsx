@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import type { BlogSummary } from "@/lib/blog";
-import { formatBlogDate, BLOG_CATEGORY_STYLES } from "@/lib/blog";
+import { formatBlogDate, categoryStyle } from "@/lib/blog";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +22,7 @@ export function BlogCard({ post }: { post: BlogSummary }) {
         <span
           className={cn(
             "inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-semibold",
-            BLOG_CATEGORY_STYLES[post.category]
+            categoryStyle(post.category)
           )}
         >
           {post.category}

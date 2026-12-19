@@ -115,7 +115,7 @@ export function ContactForm() {
           <Label htmlFor="fullName">Full Name</Label>
           <Input
             id="fullName"
-            placeholder="Jordan Mathews"
+            placeholder="Rahul Sharma"
             aria-invalid={!!errors.fullName}
             {...register("fullName")}
           />
@@ -129,7 +129,7 @@ export function ContactForm() {
           <Input
             id="workEmail"
             type="email"
-            placeholder="jordan@company.com"
+            placeholder="rahul@company.in"
             aria-invalid={!!errors.workEmail}
             {...register("workEmail")}
           />
@@ -145,7 +145,7 @@ export function ContactForm() {
           <Input
             id="phone"
             type="tel"
-            placeholder="+1 (555) 123-4567"
+            placeholder="+91 98765 43210"
             aria-invalid={!!errors.phone}
             {...register("phone")}
           />

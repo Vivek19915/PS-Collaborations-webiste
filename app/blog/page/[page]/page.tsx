@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { BlogListing } from "@/components/blog/blog-listing";
-import { TOTAL_PAGES } from "@/lib/blog";
+import { pageCount } from "@/lib/blog";
+import { getAllPosts } from "@/lib/blog-store";
+
+// Admins publish posts from the website, so read them on each request.
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ page: string }>;
 };
-
-export async function generateStaticParams() {
-  return Array.from({ length: TOTAL_PAGES - 1 }, (_, i) => ({
-    page: String(i + 2),
-  }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = await params;
@@ -26,11 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPagedPage({ params }: Props) {
   const { page: pageParam } = await params;
   const page = Number(pageParam);
+  const posts = await getAllPosts();
 
-  if (!Number.isInteger(page) || page < 2 || page > TOTAL_PAGES) {
+  if (!Number.isInteger(page) || page < 2 || page > pageCount(posts)) {
     if (page === 1) redirect("/blog");
     notFound();
   }
 
-  return <BlogListing page={page} />;
+  return <BlogListing posts={posts} page={page} />;
 }

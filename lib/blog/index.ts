@@ -1,35 +1,31 @@
-import { BATCH_1 } from "./posts/batch-1";
-import { BATCH_2 } from "./posts/batch-2";
-import { BATCH_3 } from "./posts/batch-3";
-import { BATCH_4 } from "./posts/batch-4";
-import { BATCH_5 } from "./posts/batch-5";
 import type { BlogPost } from "./types";
+
+/**
+ * Helpers over a list of posts. The posts themselves come from
+ * getAllPosts() in lib/blog-store.ts: the built-in ones in ./posts plus those
+ * written from the website.
+ */
 
 export const POSTS_PER_PAGE = 10;
 
-export const ALL_POSTS: BlogPost[] = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5].sort(
-  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-);
+/** Newest first. Stable, so on the same date the order given is kept. */
+export function sortPosts(posts: BlogPost[]): BlogPost[] {
+  return [...posts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
 
-export const TOTAL_PAGES = Math.ceil(ALL_POSTS.length / POSTS_PER_PAGE);
+export function pageCount(posts: BlogPost[]): number {
+  return Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+}
 
-export function getPostsForPage(page: number): BlogPost[] {
+export function postsForPage(posts: BlogPost[], page: number): BlogPost[] {
   const start = (page - 1) * POSTS_PER_PAGE;
-  return ALL_POSTS.slice(start, start + POSTS_PER_PAGE);
+  return posts.slice(start, start + POSTS_PER_PAGE);
 }
 
-export function getPostBySlug(slug: string): BlogPost | undefined {
-  return ALL_POSTS.find((post) => post.slug === slug);
-}
-
-export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
-  const sameCategory = ALL_POSTS.filter(
-    (p) => p.slug !== post.slug && p.category === post.category
-  );
+export function relatedPosts(posts: BlogPost[], post: BlogPost, limit = 3): BlogPost[] {
+  const sameCategory = posts.filter((p) => p.slug !== post.slug && p.category === post.category);
   if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
-  const fallback = ALL_POSTS.filter(
-    (p) => p.slug !== post.slug && !sameCategory.includes(p)
-  );
+  const fallback = posts.filter((p) => p.slug !== post.slug && !sameCategory.includes(p));
   return [...sameCategory, ...fallback].slice(0, limit);
 }
 
@@ -46,25 +42,23 @@ export type BlogSummary = Pick<
   | "coverImageAlt"
 >;
 
-export function getAllPostSummaries(): BlogSummary[] {
-  return ALL_POSTS.map(
-    ({ slug, title, date, category, tags, excerpt, readingTime, coverImage, coverImageAlt }) => ({
-      slug,
-      title,
-      date,
-      category,
-      tags,
-      excerpt,
-      readingTime,
-      coverImage,
-      coverImageAlt,
-    })
-  );
+export function toSummary({
+  slug,
+  title,
+  date,
+  category,
+  tags,
+  excerpt,
+  readingTime,
+  coverImage,
+  coverImageAlt,
+}: BlogPost): BlogSummary {
+  return { slug, title, date, category, tags, excerpt, readingTime, coverImage, coverImageAlt };
 }
 
-export function getAllTags(): { tag: string; count: number }[] {
+export function tagCounts(posts: BlogPost[]): { tag: string; count: number }[] {
   const counts = new Map<string, number>();
-  for (const post of ALL_POSTS) {
+  for (const post of posts) {
     for (const tag of post.tags ?? []) {
       counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }

@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE, SERVICE_PILLARS } from "@/lib/site-config";
 import { getAllRoles } from "@/lib/jobs-store";
-import { ALL_POSTS, TOTAL_PAGES } from "@/lib/blog";
+import { pageCount } from "@/lib/blog";
+import { getAllPosts } from "@/lib/blog-store";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const roles = await getAllRoles();
+  const [roles, posts] = await Promise.all([getAllRoles(), getAllPosts()]);
   const routes = ["", "/services", "/careers", "/about", "/contact", "/blog"];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
@@ -33,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const blogPaginationEntries: MetadataRoute.Sitemap = Array.from(
-    { length: TOTAL_PAGES - 1 },
+    { length: pageCount(posts) - 1 },
     (_, i) => ({
       url: `${SITE.url}/blog/page/${i + 2}`,
       lastModified: new Date(),
@@ -42,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  const blogPostEntries: MetadataRoute.Sitemap = ALL_POSTS.map((post) => ({
+  const blogPostEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE.url}/blog/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: "yearly",

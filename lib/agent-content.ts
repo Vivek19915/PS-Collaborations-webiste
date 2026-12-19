@@ -1,6 +1,7 @@
 import "server-only";
-import { ALL_POSTS, getPostBySlug, getPostsForPage, TOTAL_PAGES } from "@/lib/blog";
+import { pageCount, postsForPage } from "@/lib/blog";
 import type { BlogPost } from "@/lib/blog/types";
+import { getAllPosts } from "@/lib/blog-store";
 import { getAllRoles, getJob } from "@/lib/jobs-store";
 import {
   ABOUT,
@@ -150,18 +151,20 @@ function postSummary(post: BlogPost): string {
   return `- [${post.title}](${abs(mdPath(`/blog/${post.slug}`))}) (${post.date}): ${post.excerpt}`;
 }
 
-export function blogMd(pageNumber = 1): string | null {
-  if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > TOTAL_PAGES) return null;
-  const next = pageNumber < TOTAL_PAGES ? `\n\n[Older posts](${abs(mdPath(`/blog/page/${pageNumber + 1}`))})` : "";
+export async function blogMd(pageNumber = 1): Promise<string | null> {
+  const posts = await getAllPosts();
+  const pages = pageCount(posts);
+  if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > pages) return null;
+  const next = pageNumber < pages ? `\n\n[Older posts](${abs(mdPath(`/blog/page/${pageNumber + 1}`))})` : "";
   return page(
     pageNumber === 1 ? "Blog" : `Blog — page ${pageNumber}`,
     "Campus recruitment training tips, interview preparation guides, and hiring updates.",
-    getPostsForPage(pageNumber).map(postSummary).join("\n") + next
+    postsForPage(posts, pageNumber).map(postSummary).join("\n") + next
   );
 }
 
-export function postMd(slug: string): string | null {
-  const post = getPostBySlug(slug);
+export async function postMd(slug: string): Promise<string | null> {
+  const post = (await getAllPosts()).find((p) => p.slug === slug);
   if (!post) return null;
   const body = post.content
     .map((block) => {
@@ -190,7 +193,8 @@ export function contactMd(): string {
 }
 
 /** /llms.txt (https://llmstxt.org): a summary of the site with links to its Markdown pages. */
-export function llmsTxt(): string {
+export async function llmsTxt(): Promise<string> {
+  const posts = await getAllPosts();
   return page(
     SITE.name,
     SITE.description,
@@ -205,7 +209,7 @@ export function llmsTxt(): string {
       `- [Contact](${abs(mdPath("/contact"))}): email, phone, address, contact form`,
     ].join("\n")}`,
     `## Services\n\n${SERVICE_PILLARS.map(serviceSummary).join("\n")}`,
-    `## Blog\n\n${ALL_POSTS.slice(0, 10).map(postSummary).join("\n")}\n- [All posts](${abs(mdPath("/blog"))})`,
+    `## Blog\n\n${posts.slice(0, 10).map(postSummary).join("\n")}\n- [All posts](${abs(mdPath("/blog"))})`,
     `## Optional\n\n${[
       ...SOCIAL_LINKS.map((s) => `- [${s.label}](${s.href})`),
       `- [Sitemap](${abs("/sitemap.xml")})`,

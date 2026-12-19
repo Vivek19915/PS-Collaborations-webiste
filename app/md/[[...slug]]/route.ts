@@ -18,7 +18,7 @@ import { SITE } from "@/lib/site-config";
  * header asks for text/markdown.
  */
 
-// Careers reads posted jobs at request time.
+// Careers and the blog read posted jobs and posts at request time.
 export const dynamic = "force-dynamic";
 
 async function render(slug: string[]): Promise<string | null> {

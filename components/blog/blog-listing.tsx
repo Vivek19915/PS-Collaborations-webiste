@@ -1,15 +1,18 @@
-import { getPostsForPage, getAllPostSummaries, getAllTags, TOTAL_PAGES } from "@/lib/blog";
+import { Suspense } from "react";
+import { postsForPage, tagCounts, toSummary, pageCount, categoryOptions, type BlogPost } from "@/lib/blog";
 import { BlogExplorer } from "@/components/blog/blog-explorer";
+import { BlogAdminBar } from "@/components/blog/blog-admin-bar";
 import { Reveal } from "@/components/motion/reveal";
 
-export function BlogListing({ page }: { page: number }) {
-  const posts = getPostsForPage(page);
-  const allPosts = getAllPostSummaries();
-  const tags = getAllTags();
-
+/** `posts`: every visible post, newest first (getAllPosts). `page` must be within range. */
+export function BlogListing({ posts, page }: { posts: BlogPost[]; page: number }) {
   return (
-    <section className="bg-background py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-background pt-10 pb-16 sm:pt-12 sm:pb-20">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Suspense fallback={null}>
+          <BlogAdminBar categories={categoryOptions(posts)} />
+        </Suspense>
+
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-sm font-semibold uppercase tracking-wide text-brand-indigo">
@@ -26,11 +29,11 @@ export function BlogListing({ page }: { page: number }) {
         </Reveal>
 
         <BlogExplorer
-          pagePosts={posts}
-          allPosts={allPosts}
-          tags={tags}
+          pagePosts={postsForPage(posts, page).map(toSummary)}
+          allPosts={posts.map(toSummary)}
+          tags={tagCounts(posts)}
           currentPage={page}
-          totalPages={TOTAL_PAGES}
+          totalPages={pageCount(posts)}
         />
       </div>
     </section>

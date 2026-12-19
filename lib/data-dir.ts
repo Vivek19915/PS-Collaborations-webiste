@@ -3,8 +3,9 @@ import os from "node:os";
 import path from "node:path";
 
 /**
- * Folder for the site's runtime data: users.json, posted-jobs.json and
- * job-overrides.json.
+ * Folder for the site's runtime data: users.json, posted-jobs.json,
+ * job-overrides.json, posted-posts.json, blog-overrides.json and the
+ * blog-images folder of uploaded pictures.
  *
  * In production this must live OUTSIDE the app folder: hosts such as Hostinger
  * replace the app folder on every deploy, which used to wipe every added user
