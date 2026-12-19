@@ -8,7 +8,7 @@ import { PostBlogDialog } from "@/components/post-blog-dialog";
 import { useAuth } from "@/components/auth/auth-provider";
 
 /**
- * "Write a post" on the blog listing. Renders nothing unless someone is
+ * "Write a Blog" on the blog listing. Renders nothing unless someone is
  * signed in (admin or job poster). The account menu links here with ?write=1 to open the
  * editor straight away.
  */
@@ -48,7 +48,7 @@ export function BlogAdminBar({ categories }: { categories: string[] }) {
           <span className="flex size-7 items-center justify-center rounded-full bg-brand-indigo text-black">
             <Plus className="size-4" />
           </span>
-          Write a post
+          Write a Blog
         </Button>
       </div>
       <PostBlogDialog
